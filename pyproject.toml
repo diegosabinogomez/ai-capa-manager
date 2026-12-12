@@ -1,0 +1,36 @@
+[project]
+name = "ai-capa-project"
+version = "0.0.1"
+description = "CAPA system with Claude API agents (portfolio project, not validated for production use)"
+requires-python = ">=3.12,<3.13"
+# Product dependencies are added by the first code spec that needs them.
+dependencies = [
+    "anthropic==2.6.0",
+    "streamlit==1.68.0",
+]
+
+# Harness: generic (dev tools).
+[dependency-groups]
+dev = [
+  "hypothesis==6.170.15",
+  "pytest>=8",
+  "ruff>=0.6",
+]
+
+[tool.uv]
+package = false
+
+# Harness: generic (markers and options).
+[tool.pytest.ini_options]
+addopts = "--strict-markers"
+testpaths = ["tests"]
+markers = [
+  "harness: tests of the development harness (scripts/), not of the product",
+  "req(*ids): product requirement IDs from DOMAIN_MODEL.md section 10 that this test verifies",
+]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["F", "E9"]

@@ -1,0 +1,50 @@
+diff --git a/tests/product/test_ui_app_extra.py b/tests/product/test_ui_app_extra.py
+index cafcc34..fbd6e1e 100644
+--- a/tests/product/test_ui_app_extra.py
++++ b/tests/product/test_ui_app_extra.py
+@@ -88,7 +88,8 @@ def test_transition_parameters_are_chosen_and_reach_the_state_machine(db):
+     at = show(app(), event.id)
+     prefix = f"param-{event.id}-triage_open_capa"
+     at.selectbox(key=f"action-{event.id}-TRIAGE_REVIEW").set_value("triage_open_capa").run()
+-    at.selectbox(key=f"{prefix}-risk_class").set_value(RiskClass.LOW).run()
++    at.selectbox(key=f"{prefix}-potential_severity").set_value("1").run()
++    at.selectbox(key=f"{prefix}-occurrence").set_value("1").run()
+     at.text_input(key=f"{prefix}-rationale").set_value("Open at low risk.").run()
+     at.selectbox(key=f"{prefix}-owner_id").set_value("U04").run()
+     at.button(key=f"submit-{event.id}-triage_open_capa").click().run()
+@@ -99,7 +100,8 @@ def test_transition_parameters_are_chosen_and_reach_the_state_machine(db):
+     show(at, duplicate.id)
+     prefix = f"param-{duplicate.id}-triage_duplicate"
+     at.selectbox(key=f"action-{duplicate.id}-TRIAGE_REVIEW").set_value("triage_duplicate").run()
+-    at.selectbox(key=f"{prefix}-risk_class").set_value(RiskClass.LOW).run()
++    at.selectbox(key=f"{prefix}-potential_severity").set_value("1").run()
++    at.selectbox(key=f"{prefix}-occurrence").set_value("1").run()
+     at.text_input(key=f"{prefix}-rationale").set_value("Already tracked.").run()
+     at.selectbox(key=f"{prefix}-duplicate_of").set_value(opened.id).run()
+     at.button(key=f"submit-{duplicate.id}-triage_duplicate").click().run()
+diff --git a/tests/product/test_ui_walk_extra.py b/tests/product/test_ui_walk_extra.py
+index 84a78ee..a79f775 100644
+--- a/tests/product/test_ui_walk_extra.py
++++ b/tests/product/test_ui_walk_extra.py
+@@ -111,7 +111,10 @@ def open_capa(at: AppTest, event_id: str, risk: RiskClass) -> str:
+     show(at, "U01", event_id)
+     prefix = f"param-{event_id}-triage_open_capa"
+     at.selectbox(key=f"action-{event_id}-TRIAGE_REVIEW").set_value("triage_open_capa").run()
+-    at.selectbox(key=f"{prefix}-risk_class").set_value(risk).run()
++    # triage-record spec: the QAM gives the scores and the form derives the class
++    potential, occurrence = {RiskClass.HIGH: ("4", "3"), RiskClass.LOW: ("1", "1")}[risk]
++    at.selectbox(key=f"{prefix}-potential_severity").set_value(potential).run()
++    at.selectbox(key=f"{prefix}-occurrence").set_value(occurrence).run()
+     at.text_input(key=f"{prefix}-rationale").set_value("A person opened this CAPA.").run()
+     at.selectbox(key=f"{prefix}-owner_id").set_value("U02").run()
+     at.button(key=f"submit-{event_id}-triage_open_capa").click().run()
+@@ -224,7 +227,8 @@ def test_typed_event_uses_typed_yes_no_table_columns_and_reaches_action_plan(db)
+     capa_id = open_capa(at, event_id, RiskClass.LOW)
+     drafts = story("S1")["drafts"]
+ 
+-    save_typed(at, db, capa_id, Section.PROBLEM_RISK, drafts["problem_risk"])
++    # triage-record spec (SOP §7.3.2): the draft's S 4, O 3 revise the triage's S 1, O 1, with a reason
++    save_typed(at, db, capa_id, Section.PROBLEM_RISK, dict(drafts["problem_risk"], risk_change_reason="Typed scores revised."))
+     show(at, "U01", capa_id)
+     transition(at, capa_id, "approve_problem_risk")
+     save_typed(at, db, capa_id, Section.CONTAINMENT, drafts["containment"])

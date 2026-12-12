@@ -1,0 +1,346 @@
+# Review gap catalogue, version 1 (specs/2026-11-24-review-agent-dataset.md -> Gap catalogue v1).
+# Each code names the clause of sop/SOP-CAPA-001.md it checks; titles paraphrase the SOP.
+
+version = "1"
+
+[[gap]]
+code = "TR-1"
+scope = "file"
+sop = "7.1.3"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "Triage decision not signed, or without its written rationale"
+
+[[gap]]
+code = "TR-2"
+scope = "file"
+sop = "7.1.6"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "Complaint-based event without the id of its complaint record"
+
+[[gap]]
+code = "PR-1"
+scope = "problem_risk"
+sop = "7.3.1"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "Problem statement lacks what, where, when, how many or how it was detected"
+
+[[gap]]
+code = "PR-2"
+scope = "problem_risk"
+sop = "7.3.1"
+default_severity = "minor"
+critical_if_high = false
+device_knowledge = false
+title = "Problem statement states a cause"
+
+[[gap]]
+code = "PR-3"
+scope = "problem_risk"
+sop = "7.3.2"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "Triage risk scores neither confirmed nor revised with a reason"
+
+[[gap]]
+code = "CT-1"
+scope = "containment"
+sop = "7.4.1"
+default_severity = "major"
+critical_if_high = true
+device_knowledge = false
+title = "Containment action without owner, date or result, or no containment and no justification"
+
+[[gap]]
+code = "CT-2"
+scope = "containment"
+sop = "7.4.3"
+default_severity = "critical"
+critical_if_high = false
+device_knowledge = true
+title = "High risk: \"no containment needed\" without evidence that no affected product can cause the risk, or without the HoQ's co-signature"
+
+[[gap]]
+code = "CT-3"
+scope = "containment"
+sop = "7.4.4"
+default_severity = "major"
+critical_if_high = true
+device_knowledge = false
+title = "Field containment marked done without a linked Part 806 decision"
+
+[[gap]]
+code = "CT-4"
+scope = "containment"
+sop = "7.5.5"
+default_severity = "major"
+critical_if_high = true
+device_knowledge = false
+title = "Items found affected in the scope extension not added to containment"
+
+[[gap]]
+code = "CT-5"
+scope = "containment"
+sop = "7.4.2"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "High risk: containment not completed or justified within 3 days, or overdue without same-day escalation to the HoQ and the HoQ's written decision"
+
+[[gap]]
+code = "IN-1"
+scope = "investigation"
+sop = "7.5.1"
+default_severity = "minor"
+critical_if_high = false
+device_knowledge = false
+title = "Investigation method not recorded"
+
+[[gap]]
+code = "IN-2"
+scope = "investigation"
+sop = "7.5.3"
+default_severity = "major"
+critical_if_high = true
+device_knowledge = true
+title = "Root cause without supporting evidence"
+
+[[gap]]
+code = "IN-3"
+scope = "investigation"
+sop = "7.5.4"
+default_severity = "major"
+critical_if_high = true
+device_knowledge = true
+title = "A symptom accepted as the root cause"
+
+[[gap]]
+code = "IN-4"
+scope = "investigation"
+sop = "7.5.5"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "No scope extension, or items checked without affected / not affected and evidence"
+
+[[gap]]
+code = "IN-5"
+scope = "investigation"
+sop = "7.5.7"
+default_severity = "major"
+critical_if_high = true
+device_knowledge = true
+title = "Root cause not found, without the steps taken, the evidence for each hypothesis ruled out, the probable cause or the approval to continue"
+
+[[gap]]
+code = "IN-6"
+scope = "investigation"
+sop = "7.5.6"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "CAPA on a potential nonconformity without potential causes identified"
+
+[[gap]]
+code = "AP-1"
+scope = "action_plan"
+sop = "7.6.1"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "Corrective or preventive action not traced to a root cause or potential cause"
+
+[[gap]]
+code = "AP-2"
+scope = "action_plan"
+sop = "7.6.1"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "Root cause or potential cause without a disposition"
+
+[[gap]]
+code = "AP-3"
+scope = "action_plan"
+sop = "7.6.2"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "Action without owner or due date"
+
+[[gap]]
+code = "AP-4"
+scope = "action_plan"
+sop = "7.6.3"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = true
+title = "Impact assessment missing, an answer without reason and evidence, or an adverse effect not mitigated"
+
+[[gap]]
+code = "AP-5"
+scope = "action_plan"
+sop = "7.6.4"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "Change without a change request in the plan, or without its status or its verification / validation result"
+
+[[gap]]
+code = "AP-6"
+scope = "action_plan"
+sop = "7.6.5"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "Retraining alone as corrective action, though training was not shown to be the root cause"
+
+[[gap]]
+code = "AP-7"
+scope = "action_plan"
+sop = "7.6.6"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "Action on product in the field without a record of the Part 806 decision"
+
+[[gap]]
+code = "AP-8"
+scope = "action_plan"
+sop = "7.6.7"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "No risk management file update decision, or \"yes\" without the linked record"
+
+[[gap]]
+code = "AP-9"
+scope = "action_plan"
+sop = "7.6.2"
+default_severity = "major"
+critical_if_high = true
+device_knowledge = false
+title = "Action without its own effectiveness check"
+
+[[gap]]
+code = "AP-10"
+scope = "action_plan"
+sop = "10.2"
+default_severity = "major"
+critical_if_high = true
+device_knowledge = false
+title = "Effectiveness criterion without metric, baseline, target, data source or window"
+
+[[gap]]
+code = "IM-1"
+scope = "implementation"
+sop = "7.7.1"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "Action marked done without evidence of completion"
+
+[[gap]]
+code = "IM-2"
+scope = "implementation"
+sop = "7.7.2"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "Implementation complete while an action is still open and not replaced"
+
+[[gap]]
+code = "IM-3"
+scope = "implementation"
+sop = "7.6.4"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "Change implemented before its existing change request was approved, or marked done with a failed verification / validation"
+
+[[gap]]
+code = "EF-1"
+scope = "effectiveness"
+sop = "7.8.2"
+default_severity = "major"
+critical_if_high = true
+device_knowledge = false
+title = "Effectiveness result without the data used, or not given per criterion"
+
+[[gap]]
+code = "EF-2"
+scope = "effectiveness"
+sop = "7.8.3"
+default_severity = "critical"
+critical_if_high = false
+device_knowledge = false
+title = "Fail or inconclusive result without the investigation reopened"
+
+[[gap]]
+code = "EF-3"
+scope = "effectiveness"
+sop = "7.8.5"
+default_severity = "minor"
+critical_if_high = false
+device_knowledge = false
+title = "Effectiveness approved more than 30 days after its window ended"
+
+[[gap]]
+code = "FL-1"
+scope = "file"
+sop = "7.9.1"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = true
+title = "Chain inconsistent (problem, causes, actions, effectiveness) in a way no section code covers"
+
+[[gap]]
+code = "FL-2"
+scope = "file"
+sop = "9"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "A step before effectiveness overdue without an approved extension"
+
+[[gap]]
+code = "FL-3"
+scope = "file"
+sop = "7.9.3"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "No communication record of the outcome"
+
+[[gap]]
+code = "FL-4"
+scope = "file"
+sop = "7.1.2"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "Complaint-based CAPA without a linked final MDR decision"
+
+[[gap]]
+code = "FL-5"
+scope = "file"
+sop = "7.1.5"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "Nonconforming product without a linked disposition record"
+
+[[gap]]
+code = "FL-6"
+scope = "file"
+sop = "5.5"
+default_severity = "major"
+critical_if_high = false
+device_knowledge = false
+title = "A section approved by its own author"

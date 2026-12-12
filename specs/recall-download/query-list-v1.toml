@@ -1,0 +1,99 @@
+# FDA device recall query list, version 1.
+# Source: openFDA device/recall (https://api.fda.gov/device/recall.json).
+# Each entry is one fixed query: one FDA root-cause category (exact spelling), recalls posted in
+# the window, sorted by posting date (oldest first), at most `limit` records.
+# Approved, if at all, with specs/2026-11-30-recall-download.md, as its Status line records.
+# Groups (input to the RCA eval; not labels): human error, supplier, unknown, specific causes.
+
+list_version = "1"
+
+[[query]]
+query_id = "employee-error"
+root_cause = "Employee error"
+posted_from = 2021-01-01
+posted_to = 2024-12-31
+limit = 50
+
+[[query]]
+query_id = "use-error"
+root_cause = "Use error"
+posted_from = 2021-01-01
+posted_to = 2024-12-31
+limit = 50
+
+[[query]]
+query_id = "nonconforming-material-component"
+root_cause = "Nonconforming Material/Component"
+posted_from = 2021-01-01
+posted_to = 2024-12-31
+limit = 50
+
+[[query]]
+query_id = "vendor-change-control"
+root_cause = "Vendor change control"
+posted_from = 2021-01-01
+posted_to = 2024-12-31
+limit = 50
+
+[[query]]
+query_id = "material-component-contamination"
+root_cause = "Material/Component Contamination"
+posted_from = 2021-01-01
+posted_to = 2024-12-31
+limit = 50
+
+[[query]]
+query_id = "under-investigation-by-firm"
+root_cause = "Under Investigation by firm"
+posted_from = 2021-01-01
+posted_to = 2024-12-31
+limit = 50
+
+[[query]]
+query_id = "unknown-undetermined-by-firm"
+root_cause = "Unknown/Undetermined by firm"
+posted_from = 2021-01-01
+posted_to = 2024-12-31
+limit = 50
+
+[[query]]
+query_id = "process-control"
+root_cause = "Process control"
+posted_from = 2021-01-01
+posted_to = 2024-12-31
+limit = 50
+
+[[query]]
+query_id = "process-design"
+root_cause = "Process design"
+posted_from = 2021-01-01
+posted_to = 2024-12-31
+limit = 50
+
+[[query]]
+query_id = "device-design"
+root_cause = "Device Design"
+posted_from = 2021-01-01
+posted_to = 2024-12-31
+limit = 50
+
+[[query]]
+query_id = "software-design"
+root_cause = "Software design"
+posted_from = 2021-01-01
+posted_to = 2024-12-31
+limit = 50
+
+[[query]]
+query_id = "labeling-mix-ups"
+root_cause = "Labeling mix-ups"
+posted_from = 2021-01-01
+posted_to = 2024-12-31
+limit = 50
+
+[[query]]
+query_id = "equipment-maintenance"
+root_cause = "Equipment maintenance"
+posted_from = 2021-01-01
+posted_to = 2024-12-31
+limit = 50

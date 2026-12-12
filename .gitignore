@@ -1,0 +1,14 @@
+.DS_Store
+.venv/
+__pycache__/
+.env
+.env.*
+!.env.example
+*.sqlite3*
+.pytest_cache/
+.ruff_cache/
+
+# Harness: executor reports, eval run outputs, downloaded data
+logs/
+data/
+.claude/worktrees/

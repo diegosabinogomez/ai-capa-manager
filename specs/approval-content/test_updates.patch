@@ -1,0 +1,334 @@
+diff --git a/tests/product/conftest.py b/tests/product/conftest.py
+index e37b108..e5e2bec 100644
+--- a/tests/product/conftest.py
++++ b/tests/product/conftest.py
+@@ -6,7 +6,7 @@ import pytest
+ 
+ from capa.model import CapaState, Meaning, RiskClass, Role, Section, User
+ from capa.signatures import SimulatedIdentity, sign, signed_payload_hash
+-from capa.state_machine import StateMachine
++from capa.state_machine import SECTION_APPROVALS, StateMachine
+ 
+ 
+ @pytest.fixture
+@@ -88,6 +88,25 @@ def make_signatures(machine, record, transition, actor_id, identities, **params)
+     return ()
+ 
+ 
++SECTION_CONTENT = {
++    Section.PROBLEM_RISK: {"statement": "The occlusion alarm did not sound.", "severity": 4, "occurrence": 2, "risk_change_reason": None},
++    Section.CONTAINMENT: {"actions": [{"id": "C1", "description": "Quarantine lot L-4471", "owner": None, "done_on": None, "result": None}], "none_needed_reason": None, "evidence": ["Hold record H-1"]},
++    Section.ACTION_PLAN: {"actions": [], "cause_dispositions": [{"cause_id": "RC1", "disposition": "addressed", "reason": None}], "risk_file_update": {"needed": False, "reason": "No new hazard", "record": None}},
++    Section.IMPLEMENTATION: {"actions": [{"action_id": "A1", "status": "done", "completed_on": "2026-11-10", "evidence": ["Work order W-1"]}]},
++    Section.EFFECTIVENESS: {"checks": [{"id": "E1", "action_ids": ["A1"], "metric": "Alarm failures", "baseline": "3 a month", "target": "0", "data_source": "Complaints", "window_start": None, "window_end": None, "result": "pass", "data": None, "decided_on": None}]},
++}
++
++
++def save_section(machine, identities, capa, cause_basis="root_cause"):
++    """Save a complete content for the CAPA's current section as its author; return the record."""
++    capa = machine.capas[capa.id]
++    section = next(section for section in Section if section.state == capa.state)
++    if section == Section.INVESTIGATION:
++        return save_investigation(machine, identities, capa, cause_basis)
++    author_id = dict(capa.section_authors).get(section, capa.owner_id)
++    return machine.save_section_content(capa.id, identities[author_id], SECTION_CONTENT[section], "section documented")
++
++
+ def investigation_content(cause_basis="root_cause"):
+     """A stored investigation that passes every INVESTIGATION approval guard for this basis."""
+     return {
+@@ -150,8 +169,8 @@ def advance(machine, identities, capa, target):
+         if capa.state == target:
+             return capa
+         assert capa.state == state
+-        if transition == "approve_investigation":
+-            capa = save_investigation(machine, identities, capa, params["cause_basis"])
++        if transition.startswith("approve_"):
++            capa = save_section(machine, identities, capa, params.get("cause_basis", "root_cause"))
+         signatures = make_signatures(machine, capa, transition, "qam", identities, **params)
+         machine.fire(capa.id, transition, identities["qam"], signatures, **params)
+     return machine.capas[capa.id]
+@@ -199,6 +218,6 @@ def record_for_pair(machine, identities, transition, state):
+             event = machine.fire(event.id, "triage_correction_only", identities["qam"], signatures, **setup)
+         return event, params_for(transition)
+     capa = advance(machine, identities, open_capa(machine, identities), state)
+-    if transition == "approve_investigation":
+-        capa = save_investigation(machine, identities, capa, params_for(transition)["cause_basis"])
++    if transition in SECTION_APPROVALS or transition == "return_section":
++        capa = save_section(machine, identities, capa, params_for(transition).get("cause_basis", "root_cause"))
+     return capa, params_for(transition)
+diff --git a/tests/product/test_audit_trail.py b/tests/product/test_audit_trail.py
+index 83b454a..2af2d7e 100644
+--- a/tests/product/test_audit_trail.py
++++ b/tests/product/test_audit_trail.py
+@@ -63,9 +63,11 @@ def test_audit_trail_is_chained_and_immutable(machine, identities):
+     capa = advance(machine, identities, machine.capas["CAPA-0001"], CapaState.CLOSURE_APPROVAL)
+     machine.fire(capa.id, "approve_closure", identities["qam"], make_signatures(machine, capa, "approve_closure", "qam", identities))
+     assert [entry.action for entry in machine.trail.entries] == [
+-        "event_received", "triage_open_capa", "capa_created", "approve_problem_risk",
+-        "approve_containment", "section_content_saved", "approve_investigation", "approve_action_plan", "approve_implementation",
+-        "start_effectiveness_review", "approve_effectiveness_pass", "submit_for_closure_approval", "approve_closure",
++        "event_received", "triage_open_capa", "capa_created", "section_content_saved", "approve_problem_risk",
++        "section_content_saved", "approve_containment", "section_content_saved", "approve_investigation",
++        "section_content_saved", "approve_action_plan", "section_content_saved", "approve_implementation",
++        "start_effectiveness_review", "section_content_saved", "approve_effectiveness_pass", "submit_for_closure_approval",
++        "approve_closure",
+     ]
+     assert machine.trail.verify().ok
+     entry = machine.trail.entries[1]
+diff --git a/tests/product/test_signatures.py b/tests/product/test_signatures.py
+index 37dfe3a..7afe0f2 100644
+--- a/tests/product/test_signatures.py
++++ b/tests/product/test_signatures.py
+@@ -7,7 +7,7 @@ import pytest
+ from capa.model import CapaState, Meaning, RiskClass, Role, Section, User
+ from capa.signatures import Signature, SimulatedIdentity, sign, signed_payload_hash
+ from capa.state_machine import StateMachine, TransitionRejected
+-from tests.product.conftest import advance, event_details, make_signatures, open_capa, record_for_pair, save_investigation
++from tests.product.conftest import advance, event_details, make_signatures, open_capa, record_for_pair, save_investigation, save_section
+ 
+ 
+ SIGNATURE_OPERATIONS = (
+@@ -60,6 +60,7 @@ def test_missing_signature_rejected(machine, identities):
+         capa = advance(machine, identities, open_capa(machine, identities, risk=risk), CapaState.CLOSURE_APPROVAL)
+         machine.fire(capa.id, "approve_closure", identities["qam"], make_signatures(machine, capa, "approve_closure", "qam", identities))
+         capa = advance(machine, identities, open_capa(machine, identities, risk=risk), CapaState.CONTAINMENT)
++        capa = save_section(machine, identities, capa)
+         values = {"containment_needed": False}
+         machine.fire(capa.id, "approve_containment", identities["qam"], make_signatures(machine, capa, "approve_containment", "qam", identities, **values), **values)
+         capa = advance(machine, identities, open_capa(machine, identities, risk=risk), CapaState.INVESTIGATION)
+@@ -74,14 +75,14 @@ def test_missing_signature_rejected(machine, identities):
+         ("approve_investigation", CapaState.INVESTIGATION, {"cause_basis": "probable_cause"}),
+     ):
+         high = advance(machine, identities, open_capa(machine, identities, risk=RiskClass.HIGH), target)
++        high = save_section(machine, identities, high, values.get("cause_basis", "root_cause"))
+         signatures = make_signatures(machine, high, transition, "qam", identities, **values)
+         with pytest.raises(TransitionRejected, match="missing_signature"):
+             machine.fire(high.id, transition, identities["qam"], signatures[:-1], **values)
+     for transition, values in (("approve_containment", {"containment_needed": True}), ("approve_investigation", {"cause_basis": "root_cause"}), ("approve_investigation", {"cause_basis": "potential_cause"})):
+         target = CapaState.CONTAINMENT if transition == "approve_containment" else CapaState.INVESTIGATION
+         capa = advance(machine, identities, open_capa(machine, identities, risk=RiskClass.HIGH), target)
+-        if transition == "approve_investigation":
+-            capa = save_investigation(machine, identities, capa, values["cause_basis"])
++        capa = save_section(machine, identities, capa, values.get("cause_basis", "root_cause"))
+         machine.fire(capa.id, transition, identities["qam"], make_signatures(machine, capa, transition, "qam", identities, **values), **values)
+     capa = advance(machine, identities, open_capa(machine, identities), CapaState.INVESTIGATION)
+     for values in ({}, {"cause_basis": "other"}):
+@@ -91,7 +92,7 @@ def test_missing_signature_rejected(machine, identities):
+ 
+ @pytest.mark.req("CA-r", "FDA-11")
+ def test_separation_of_duties(machine, identities):
+-    capa = open_capa(machine, identities, owner_id="qam")
++    capa = save_section(machine, identities, open_capa(machine, identities, owner_id="qam"))
+     digest = signed_payload_hash(capa, "approve_problem_risk", {})
+     author_and_qam = (
+         sign(identities["qam"], Role.SECTION_AUTHOR, Meaning.AUTHORED, digest, machine.clock),
+@@ -116,8 +117,8 @@ def test_separation_of_duties(machine, identities):
+         if transition == "approve_closure":
+             for name, values in (("approve_problem_risk", {}), ("approve_containment", {"containment_needed": True}), ("approve_investigation", {"cause_basis": "root_cause"}), ("approve_action_plan", {}), ("approve_implementation", {}), ("start_effectiveness_review", {"trigger": "window_elapsed"}), ("approve_effectiveness_pass", {}), ("submit_for_closure_approval", {})):
+                 local = dual_machine.capas[local.id]
+-                if name == "approve_investigation":
+-                    local = save_investigation(dual_machine, dual_identities, local, values["cause_basis"])
++                if name.startswith("approve_"):
++                    local = save_section(dual_machine, dual_identities, local, values.get("cause_basis", "root_cause"))
+                 local = dual_machine.fire(local.id, name, dual_identities["dual"], make_signatures(dual_machine, local, name, "dual", dual_identities, **values), **values)
+         digest = signed_payload_hash(local, transition, params)
+         duplicate = (sign(dual_identities["dual"], Role.QAM, Meaning.APPROVED, digest, dual_machine.clock), sign(dual_identities["dual"], Role.HOQ, Meaning.APPROVED, digest, dual_machine.clock))
+@@ -127,18 +128,19 @@ def test_separation_of_duties(machine, identities):
+         local = advance(machine, identities, open_capa(machine, identities, risk=RiskClass.HIGH), target)
+         section = next(item for item in Section if item.state == target)
+         local = machine.fire(local.id, "assign_section_author", identities["qam"], section=section, author_id="qam")
+-        if transition == "approve_investigation":
+-            local = save_investigation(machine, identities, local, params["cause_basis"])
++        local = save_section(machine, identities, local, params.get("cause_basis", "root_cause"))
+         valid = make_signatures(machine, local, transition, "hoq", identities, **params)
+         assert len(valid) == 2 and machine.fire(local.id, transition, identities["hoq"], valid, **params)
+         local = advance(machine, identities, open_capa(machine, identities, risk=RiskClass.HIGH), target)
+         local = machine.fire(local.id, "assign_section_author", identities["qam"], section=section, author_id="qam")
++        local = save_section(machine, identities, local, params.get("cause_basis", "root_cause"))
+         valid = make_signatures(machine, local, transition, "hoq", identities, **params)
+         extra = valid + (sign(identities["hoq2"], Role.HOQ, Meaning.APPROVED, signed_payload_hash(local, transition, params), machine.clock),)
+         with pytest.raises(TransitionRejected, match="invalid_signature"):
+             machine.fire(local.id, transition, identities["hoq"], extra, **params)
+     local = advance(machine, identities, open_capa(machine, identities, risk=RiskClass.HIGH), CapaState.CONTAINMENT)
+     local = machine.fire(local.id, "assign_section_author", identities["qam"], section=Section.CONTAINMENT, author_id="hoq")
++    local = save_section(machine, identities, local)
+     values = {"containment_needed": False}
+     digest = signed_payload_hash(local, "approve_containment", values)
+     hoq2_cosigned = (
+@@ -166,7 +168,7 @@ def test_invalid_signature_rejected(machine, identities):
+     for signatures in cases:
+         with pytest.raises(TransitionRejected, match="invalid_signature"):
+             machine.fire(event.id, "triage_no_action", identities["qam"], signatures, **params)
+-    capa = open_capa(machine, identities)
++    capa = save_section(machine, identities, open_capa(machine, identities))
+     digest = signed_payload_hash(capa, "approve_problem_risk", {})
+     non_author = (sign(identities["sme"], Role.SECTION_AUTHOR, Meaning.AUTHORED, digest, machine.clock), sign(identities["qam"], Role.QAM, Meaning.APPROVED, digest, machine.clock))
+     qam2 = (sign(identities["owner"], Role.SECTION_AUTHOR, Meaning.AUTHORED, digest, machine.clock), sign(identities["qam2"], Role.QAM, Meaning.APPROVED, digest, machine.clock))
+diff --git a/tests/product/test_state_machine.py b/tests/product/test_state_machine.py
+index 62d325d..6fd4c6d 100644
+--- a/tests/product/test_state_machine.py
++++ b/tests/product/test_state_machine.py
+@@ -7,7 +7,7 @@ import pytest
+ from capa.model import AgentActor, CapaState, EventState, Meaning, RiskClass, Role, Section
+ from capa.signatures import sign, signed_payload_hash
+ from capa.state_machine import TRANSITIONS, StateMachine, TransitionRejected
+-from tests.product.conftest import advance, event_details, make_signatures, open_capa, params_for, record_for_pair, save_investigation
++from tests.product.conftest import advance, event_details, make_signatures, open_capa, params_for, record_for_pair, save_investigation, save_section
+ 
+ 
+ EVENT_STATE_NAMES = (
+@@ -308,8 +308,8 @@ def test_cancel_rules(machine, identities):
+                 return capa
+             assert capa.state == state
+             actor_id = "hoq" if transition.startswith("approve_") else "qam"
+-            if transition == "approve_investigation":
+-                capa = save_investigation(machine, identities, capa, values["cause_basis"])
++            if transition.startswith("approve_"):
++                capa = save_section(machine, identities, capa, values.get("cause_basis", "root_cause"))
+             capa = machine.fire(capa.id, transition, identities[actor_id], make_signatures(machine, capa, transition, actor_id, identities, **values), **values)
+         assert capa.state == target
+         return capa
+@@ -357,7 +357,7 @@ def test_cancel_rules(machine, identities):
+ @pytest.mark.req("CA-f")
+ def test_effectiveness_rules(machine, identities):
+     for result_value in ("fail", "inconclusive"):
+-        capa = advance(machine, identities, open_capa(machine, identities), CapaState.EFFECTIVENESS_REVIEW)
++        capa = save_section(machine, identities, advance(machine, identities, open_capa(machine, identities), CapaState.EFFECTIVENESS_REVIEW))
+         params = {"result": result_value, "reason": "data evidence"}
+         result = machine.fire(capa.id, "approve_effectiveness_fail", identities["qam"], make_signatures(machine, capa, "approve_effectiveness_fail", "qam", identities, **params), **params)
+         revisions = [item for item in result.revisions if item.section == Section.INVESTIGATION]
+@@ -375,7 +375,7 @@ def test_effectiveness_rules(machine, identities):
+ 
+ @pytest.mark.req("CA-r", "ISO-4.2.5")
+ def test_rework_opens_new_revision(machine, identities):
+-    capa = open_capa(machine, identities)
++    capa = save_section(machine, identities, open_capa(machine, identities))
+     params = {"comment": "fix evidence"}
+     signatures = make_signatures(machine, capa, "return_section", "qam", identities, **params)
+     returned = machine.fire(capa.id, "return_section", identities["qam"], signatures, **params)
+@@ -403,25 +403,27 @@ def test_rework_opens_new_revision(machine, identities):
+         if section == Section.EFFECTIVENESS:
+             transition = "approve_effectiveness_fail"
+             values = {"result": "fail", "reason": "failed effectiveness"}
+-        if section == Section.INVESTIGATION:
+-            reworked = save_investigation(machine, identities, reworked, values["cause_basis"])
++        reworked = save_section(machine, identities, reworked, values.get("cause_basis", "root_cause"))
+         approved = machine.fire(reworked.id, transition, identities["qam"], make_signatures(machine, reworked, transition, "qam", identities, **values), **values)
+         expected_state = CapaState.INVESTIGATION if section == Section.EFFECTIVENESS else CapaState.CLOSURE_REVIEW
+         assert approved.state == expected_state
+-    failed = advance(machine, identities, open_capa(machine, identities), CapaState.EFFECTIVENESS_REVIEW)
++    failed = save_section(machine, identities, advance(machine, identities, open_capa(machine, identities), CapaState.EFFECTIVENESS_REVIEW))
+     values = {"result": "fail", "reason": "failed effectiveness"}
+     failed = machine.fire(failed.id, "approve_effectiveness_fail", identities["qam"], make_signatures(machine, failed, "approve_effectiveness_fail", "qam", identities, **values), **values)
+     failed = save_investigation(machine, identities, failed, "root_cause")
+     failed = machine.fire(failed.id, "approve_investigation", identities["qam"], make_signatures(machine, failed, "approve_investigation", "qam", identities, cause_basis="root_cause"), cause_basis="root_cause")
+     current = max((item for item in failed.revisions if item.section == Section.ACTION_PLAN), key=lambda item: item.number)
+     assert current.number == 2 and current.status.value == "open" and current.supersedes == 1
++    failed = save_section(machine, identities, failed)
+     failed = machine.fire(failed.id, "approve_action_plan", identities["qam"], make_signatures(machine, failed, "approve_action_plan", "qam", identities))
+     current = max((item for item in failed.revisions if item.section == Section.IMPLEMENTATION), key=lambda item: item.number)
+     assert current.number == 2 and current.status.value == "open" and current.supersedes == 1
++    failed = save_section(machine, identities, failed)
+     failed = machine.fire(failed.id, "approve_implementation", identities["qam"], make_signatures(machine, failed, "approve_implementation", "qam", identities))
+     failed = machine.fire(failed.id, "start_effectiveness_review", identities["qam"], trigger="window_elapsed")
+     current = max((item for item in failed.revisions if item.section == Section.EFFECTIVENESS), key=lambda item: item.number)
+     assert current.number == 2 and current.status.value == "open" and current.supersedes == 1
++    failed = save_section(machine, identities, failed)
+     failed = machine.fire(failed.id, "approve_effectiveness_pass", identities["qam"], make_signatures(machine, failed, "approve_effectiveness_pass", "qam", identities))
+     assert max(item.number for item in failed.revisions if item.section == Section.EFFECTIVENESS) == current.number
+     preserved = {}
+@@ -447,8 +449,8 @@ def test_rework_opens_new_revision(machine, identities):
+         ("submit_for_closure_approval", {}),
+         ("approve_closure", {}),
+     ):
+-        if transition == "approve_investigation":
+-            full_run = save_investigation(machine, identities, full_run, values["cause_basis"])
++        if transition.startswith("approve_") and transition != "approve_closure" or transition == "return_section":
++            full_run = save_section(machine, identities, full_run, values.get("cause_basis", "root_cause"))
+         full_run = machine.fire(full_run.id, transition, identities["qam"], make_signatures(machine, full_run, transition, "qam", identities, **values), **values)
+         snapshot(full_run)
+     assert full_run.state == CapaState.CLOSED
+@@ -461,6 +463,7 @@ def test_assign_section_author(machine, identities):
+     params = {"section": Section.PROBLEM_RISK, "author_id": "sme"}
+     assigned = machine.fire(capa.id, "assign_section_author", identities["qam"], **params)
+     assignment_entry = machine.trail.entries[-1]
++    assigned = save_section(machine, identities, assigned)
+     digest = signed_payload_hash(assigned, "approve_problem_risk", {})
+     owner_signature = sign(identities["owner"], Role.SECTION_AUTHOR, Meaning.AUTHORED, digest, machine.clock)
+     approval = sign(identities["qam"], Role.QAM, Meaning.APPROVED, digest, machine.clock)
+diff --git a/tests/product/test_state_machine_properties.py b/tests/product/test_state_machine_properties.py
+index efbe511..7bf9a7b 100644
+--- a/tests/product/test_state_machine_properties.py
++++ b/tests/product/test_state_machine_properties.py
+@@ -15,7 +15,7 @@ from capa.model import AgentActor, CapaRecord, CapaState, EventState, Meaning, R
+ from capa.signatures import Signature, SimulatedIdentity, sign, signed_payload_hash
+ from capa.state_machine import StateMachine, TransitionRejected
+ from tests.product.test_state_machine import ALLOWED_PAIRS, EXPECTED_TRANSITIONS
+-from tests.product.conftest import event_details
++from tests.product.conftest import SECTION_CONTENT, event_details, investigation_content
+ 
+ 
+ SETTINGS = settings(derandomize=True, database=None, deadline=None, max_examples=500, stateful_step_count=30)
+@@ -110,9 +110,29 @@ FAULT_CODES = {
+ # The walk runner does exactly one thing to a step before execute_step: replace "C<n>" references
+ # (in record, duplicate_of, successor_id) by the CAPA ids created earlier in the same walk. It
+ # reads, fills in or infers nothing else.
++def _fill_current_section(context: "StateMachineProperties", step: dict[str, object]) -> None:
++    """Save a complete content into a never-saved current section, as its author and through the
++    public save call (one `section_content_saved` trail entry), before a section approval or a
++    return (approval-content spec: such a section cannot be approved or returned; these
++    properties are about transitions, signatures and guards, not content)."""
++    if step["op"] != "fire" or (step["transition"] not in SECTION_APPROVALS and step["transition"] != "return_section"):
++        return
++    record = context.machine.capas.get(step["record"])
++    section = SECTION_BY_STATE.get(record.state) if isinstance(record, CapaRecord) else None
++    if section is None:
++        return
++    current = max((revision for revision in record.revisions if revision.section is section), key=lambda revision: revision.number)
++    if current.content != "{}":
++        return
++    content = investigation_content() if section is Section.INVESTIGATION else SECTION_CONTENT[section]
++    author = dict(record.section_authors).get(section, record.owner_id)
++    context.machine.save_section_content(record.id, context.identities[author], content, "filled for the walk")
++
++
+ def execute_step(context: "StateMachineProperties", step: dict[str, object]) -> object:
+     """Build and execute one literal receive or fire call, then check all invariants."""
+     global PUBLIC_CALLS
++    _fill_current_section(context, step)
+     fault = step["fault"]
+     expected_code = FAULT_CODES.get(fault) if isinstance(fault, str) else None
+     actor_spec = step["actor"]
+diff --git a/tests/product/test_ui_app_extra.py b/tests/product/test_ui_app_extra.py
+index b4ddc40..cafcc34 100644
+--- a/tests/product/test_ui_app_extra.py
++++ b/tests/product/test_ui_app_extra.py
+@@ -114,7 +114,9 @@ def test_transition_parameters_are_chosen_and_reach_the_state_machine(db):
+     assert any("missing_input" in str(element.value) for element in at.get("code"))
+ 
+     no_containment = open_capa(db, clock)
++    save_draft(db, clock, no_containment, "U02", story("S1")["drafts"]["problem_risk"], "Prepared problem.")
+     fire_signed(db, clock, no_containment, "approve_problem_risk", "U01", ["U02", "U01"], {})
++    save_draft(db, clock, no_containment, "U02", story("S1")["drafts"]["containment"], "Prepared containment.")
+     show(at, no_containment)
+     at.selectbox(key=f"action-{no_containment}-CONTAINMENT").set_value("approve_containment").run()
+     at.selectbox(key=f"param-{no_containment}-approve_containment-containment_needed").set_value(False).run()
+@@ -122,7 +124,9 @@ def test_transition_parameters_are_chosen_and_reach_the_state_machine(db):
+     assert dict(load(db, clock).trail.entries[-1].params)["containment_needed"] is False
+ 
+     potential_cause = open_capa(db, clock)
++    save_draft(db, clock, potential_cause, "U02", story("S1")["drafts"]["problem_risk"], "Prepared problem.")
+     fire_signed(db, clock, potential_cause, "approve_problem_risk", "U01", ["U02", "U01"], {})
++    save_draft(db, clock, potential_cause, "U02", story("S1")["drafts"]["containment"], "Prepared containment.")
+     fire_signed(db, clock, potential_cause, "approve_containment", "U01", ["U02", "U01"], {"containment_needed": True})
+     save_draft(db, clock, potential_cause, "U02", story("S1")["drafts"]["investigation"], "Prepared investigation.")
+     show(at, potential_cause)
+@@ -155,6 +159,7 @@ def test_prepared_draft_populates_widgets_but_saves_only_on_save_click(db):
+ def test_empty_table_has_schema_columns_and_saves_an_added_row(db):
+     clock = Counter()
+     capa_id = open_capa(db, clock)
++    save_draft(db, clock, capa_id, "U02", story("S1")["drafts"]["problem_risk"], "Prepared problem.")
+     fire_signed(db, clock, capa_id, "approve_problem_risk", "U01", ["U02", "U01"], {})
+     at = show(app(), capa_id, "U02")
+     editor = at.get("data_editor")[0]

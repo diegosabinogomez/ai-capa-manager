@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Harness: generic (copied from the earlier harness 2026-11-16, unchanged).
+set -euo pipefail
+
+force=false
+if [[ "${1:-}" == "--force" ]]; then
+    force=true
+    shift
+fi
+if [[ $# -ne 0 ]]; then
+    echo "usage: scripts/install_hooks [--force]" >&2
+    exit 2
+fi
+
+common_dir="$(git rev-parse --path-format=absolute --git-common-dir)"
+source_hook="$(cd "$(dirname "$0")" && pwd)/git_hooks/pre-commit"
+target_hook="$common_dir/hooks/pre-commit"
+
+if [[ -e "$target_hook" ]] && ! cmp -s "$source_hook" "$target_hook"; then
+    if [[ "$force" != true ]]; then
+        echo "refusing to replace existing pre-commit hook" >&2
+        exit 1
+    fi
+    cp "$target_hook" "$target_hook.bak"
+fi
+
+if [[ -e "$target_hook" ]] && cmp -s "$source_hook" "$target_hook"; then
+    echo "already installed"
+    exit 0
+fi
+
+cp "$source_hook" "$target_hook"
+chmod +x "$target_hook"
+echo "installed pre-commit hook"

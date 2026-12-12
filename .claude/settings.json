@@ -1,0 +1,54 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(git -C * push)",
+      "Bash(git -C * push *)",
+      "Bash(git remote add:*)",
+      "Bash(git remote set-url:*)",
+      "Bash(git remote remove:*)",
+      "Bash(git remote rm:*)",
+      "Bash(git remote rename:*)",
+      "Bash(git config remote.*)",
+      "Edit(/specs/_TEMPLATE.md)"
+    ],
+    "deny": [
+      "mcp__claude-in-chrome__*",
+      "mcp__computer-use__*",
+      "Read(.env)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.codex/auth.json)",
+      "Read(~/Library/Keychains/**)",
+      "Read(~/Library/Cookies/**)",
+      "Read(~/Library/Safari/**)",
+      "Read(~/Library/Application Support/Google/Chrome/**)",
+      "Read(~/Documents/**)",
+      "Read(~/Desktop/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)"
+    ],
+    "disableBypassPermissionsMode": "disable",
+    "allow": [
+      "Edit(/specs/**)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "filesystem": {
+      "denyRead": [
+        "~/.ssh",
+        "~/.aws",
+        "~/.config/gh",
+        "~/.codex/auth.json",
+        "~/Library/Keychains",
+        "~/Library/Cookies",
+        "~/Library/Safari",
+        "~/Library/Application Support/Google/Chrome",
+        "~/Documents",
+        "~/Desktop"
+      ]
+    }
+  }
+}

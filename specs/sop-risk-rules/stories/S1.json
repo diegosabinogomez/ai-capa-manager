@@ -1,0 +1,927 @@
+{
+ "agent_inputs": {
+  "rca": {
+   "rca_view": {
+    "capa_id": "CAPA-0001",
+    "company": "Calder Infusion Systems (fictitious)",
+    "containment": [
+     "Hold all VXS-100 sets made since the mould change (lots VXS-2603 to VXS-2606) in our warehouse and at distributors. 38,400 sets on hold; distributors confirmed in writing.",
+     "Urgent customer notice: close the roller clamp before opening the pump door until further notice. Notice sent to 212 customers; 197 acknowledgements by 2026-06-19."
+    ],
+    "draft_causes": [
+     {
+      "id": "DC1",
+      "source": "author",
+      "text": "The nurse did not close the roller clamp before opening the door."
+     },
+     {
+      "id": "DC2",
+      "source": "contributor",
+      "text": "Returned set: the anti-free-flow clip stayed open with the door open; clips from lot VXS-2605-C4 look wider."
+     }
+    ],
+    "events": [
+     {
+      "description": "St. Rowan Hospital (fictitious) reported that on 2026-05-28 a nurse opened the door of a Calder VX-20 pump during an air-in-line alarm to reseat the VXS-100 administration set. Saline flowed freely by gravity until the nurse closed the roller clamp: about 40 mL in under a minute. The patient was monitored and was not harmed. The set (lot VXS-2605-C4) was returned for analysis.",
+      "id": "QE-0001",
+      "received_on": "2026-06-02",
+      "source": "complaint"
+     }
+    ],
+    "history": [
+     {
+      "cause": "Supplier changed equipment without notice; incoming inspection did not test kink resistance.",
+      "date": "2025-04-09",
+      "id": "CAPA-0018",
+      "kind": "capa",
+      "problem": "Set tubing kinked at the pump inlet after a supplier changed the tubing extruder.",
+      "product": "VXS-100 administration set"
+     },
+     {
+      "cause": null,
+      "date": "2026-03-16",
+      "id": "QE-0087",
+      "kind": "complaint",
+      "problem": "Fluid flowed when the door was opened during an occlusion alarm; no harm.",
+      "product": "Calder VX-20 infusion pump"
+     }
+    ],
+    "nonconformity": "detected",
+    "owner": "U02",
+    "problem_statement": "On 2026-05-28 at St. Rowan Hospital, saline flowed freely by gravity (about 40 mL) when a nurse opened the door of a Calder VX-20 pump to reseat a VXS-100 administration set from lot VXS-2605-C4. The set's anti-free-flow clip should close when the door opens; on the returned set it stayed open. A similar event (QE-0087, 2026-03-16) involved a set from the same supplier period.",
+    "product": "Calder VX-20 infusion pump with VXS-100 administration set",
+    "qam": "U01",
+    "risk_class": "high",
+    "schema_version": "1"
+   }
+  },
+  "review": {
+   "capa_file": {
+    "capa_id": "CAPA-0001",
+    "communication": {
+     "informed": [
+      "Customers (notice CN-2026-07)",
+      "Set supplier",
+      "Management review 2026-Q4"
+     ],
+     "informed_on": "2026-12-02"
+    },
+    "company": "Calder Infusion Systems (fictitious)",
+    "events": [
+     {
+      "complaint_record": "CMP-2026-0402",
+      "description": "St. Rowan Hospital (fictitious) reported that on 2026-05-28 a nurse opened the door of a Calder VX-20 pump during an air-in-line alarm to reseat the VXS-100 administration set. Saline flowed freely by gravity until the nurse closed the roller clamp: about 40 mL in under a minute. The patient was monitored and was not harmed. The set (lot VXS-2605-C4) was returned for analysis.",
+      "id": "QE-0001",
+      "mdr_record": "MDR-0112 (final decision: reportable malfunction, filed 2026-06-30)",
+      "nc_record": "NC-0112",
+      "received_on": "2026-06-02",
+      "source": "complaint"
+     }
+    ],
+    "extensions": [],
+    "opened_on": "2026-06-03",
+    "owner": "U02",
+    "people": [
+     {
+      "id": "U01",
+      "role": "QAM",
+      "title": "Quality assurance manager"
+     },
+     {
+      "id": "U02",
+      "role": "SECTION_AUTHOR",
+      "title": "CAPA owner, product engineering"
+     },
+     {
+      "id": "U03",
+      "role": "HOQ",
+      "title": "Head of quality"
+     },
+     {
+      "id": "U04",
+      "role": "SECTION_AUTHOR",
+      "title": "Operations and supply engineer"
+     }
+    ],
+    "product": "Calder VX-20 infusion pump with VXS-100 administration set",
+    "qam": "U01",
+    "risk_class": "high",
+    "schema_version": "1",
+    "sections": {
+     "action_plan": {
+      "content": {
+       "actions": [
+        {
+         "cause_ids": [
+          "RC1"
+         ],
+         "change_request": null,
+         "change_type": "none",
+         "check_ids": [],
+         "description": "Scrap held cavity-4 sets; release cavity 1-3 sets after a 100% clip closure test.",
+         "due_on": "2026-07-15",
+         "field_action": {
+          "part806_decision": "Reported under 21 CFR 806 as a removal (report 806-0112).",
+          "ref": "FA-2026-03"
+         },
+         "id": "A1",
+         "impact": {
+          "adverse": false,
+          "evidence": [
+           "Impact review IR-0112-1"
+          ],
+          "reason": "Removes non-conforming sets only."
+         },
+         "owner": "U04",
+         "type": "correction"
+        },
+        {
+         "cause_ids": [
+          "RC1"
+         ],
+         "change_request": {
+          "ref": "CHG-0301",
+          "status": "approved",
+          "vv_result": "Test method validation TMV-0301"
+         },
+         "change_type": "process",
+         "check_ids": [
+          "E1"
+         ],
+         "description": "Supplier reworks cavity 4 to drawing; Calder adds a clip closure test to incoming inspection of every set lot.",
+         "due_on": "2026-08-31",
+         "field_action": null,
+         "id": "A2",
+         "impact": {
+          "adverse": false,
+          "evidence": [
+           "Impact review IR-0112-2"
+          ],
+          "reason": "Adds a test; set design unchanged."
+         },
+         "owner": "U02",
+         "type": "corrective"
+        },
+        {
+         "cause_ids": [
+          "PC1"
+         ],
+         "change_request": {
+          "ref": "CHG-0302",
+          "status": "approved",
+          "vv_result": null
+         },
+         "change_type": "document",
+         "check_ids": [
+          "E2"
+         ],
+         "description": "Add a tooling-change notice clause to every moulded-part supplier agreement.",
+         "due_on": "2026-09-30",
+         "field_action": null,
+         "id": "A3",
+         "impact": {
+          "adverse": false,
+          "evidence": [
+           "Impact review IR-0112-3"
+          ],
+          "reason": "Contract change only."
+         },
+         "owner": "U02",
+         "type": "preventive"
+        }
+       ],
+       "cause_dispositions": [
+        {
+         "cause_id": "RC1",
+         "disposition": "addressed",
+         "reason": null
+        },
+        {
+         "cause_id": "PC1",
+         "disposition": "addressed",
+         "reason": null
+        }
+       ],
+       "risk_file_update": {
+        "needed": true,
+        "reason": "Free flow on door opening: occurrence raised for hazard HZ-03.",
+        "record": "Risk management file RMF-VX20 rev 7"
+       }
+      },
+      "meta": {
+       "approved_on": "2026-07-03",
+       "approver": "U01",
+       "author": "U02",
+       "revision": 1
+      }
+     },
+     "containment": {
+      "content": {
+       "actions": [
+        {
+         "description": "Hold all VXS-100 sets made since the mould change (lots VXS-2603 to VXS-2606) in our warehouse and at distributors.",
+         "done_on": "2026-06-04",
+         "id": "C1",
+         "owner": "U04",
+         "result": "38,400 sets on hold; distributors confirmed in writing."
+        },
+        {
+         "description": "Urgent customer notice: close the roller clamp before opening the pump door until further notice.",
+         "done_on": "2026-06-05",
+         "id": "C2",
+         "owner": "U02",
+         "result": "Notice sent to 212 customers; 197 acknowledgements by 2026-06-19."
+        }
+       ],
+       "evidence": [
+        "Hold list HL-0112",
+        "Customer notice CN-2026-07 and acknowledgement log"
+       ],
+       "none_needed_reason": null
+      },
+      "meta": {
+       "approved_on": "2026-06-08",
+       "approver": "U01",
+       "author": "U02",
+       "revision": 1
+      }
+     },
+     "effectiveness": {
+      "content": {
+       "checks": [
+        {
+         "action_ids": [
+          "A2"
+         ],
+         "baseline": "2 in March-May 2026",
+         "data": "0 complaints in September, October and November 2026",
+         "data_source": "Complaint system, product codes VX-20 and VX-10",
+         "decided_on": "2026-12-01",
+         "id": "E1",
+         "metric": "Free-flow complaints on VX-20 and VX-10 per month",
+         "result": "pass",
+         "target": "0 for three months after A2",
+         "window_end": "2026-11-30",
+         "window_start": "2026-09-01"
+        },
+        {
+         "action_ids": [
+          "A3"
+         ],
+         "baseline": "0 of 3",
+         "data": "3 of 3 signed; one tooling-change notice received and assessed (TN-0007)",
+         "data_source": "Supplier file",
+         "decided_on": "2026-12-01",
+         "id": "E2",
+         "metric": "Moulded-part supplier agreements with the tooling-change clause",
+         "result": "pass",
+         "target": "3 of 3",
+         "window_end": "2026-11-30",
+         "window_start": "2026-09-30"
+        }
+       ]
+      },
+      "meta": {
+       "approved_on": "2026-12-02",
+       "approver": "U01",
+       "author": "U02",
+       "revision": 1
+      }
+     },
+     "implementation": {
+      "content": {
+       "actions": [
+        {
+         "action_id": "A1",
+         "completed_on": "2026-07-10",
+         "evidence": [
+          "Scrap record SC-0112",
+          "Release test records RT-0112-01 to RT-0112-09"
+         ],
+         "status": "done"
+        },
+        {
+         "action_id": "A2",
+         "completed_on": "2026-08-25",
+         "evidence": [
+          "Incoming inspection IN-07 rev D",
+          "Supplier first article FA-C4-02"
+         ],
+         "status": "done"
+        },
+        {
+         "action_id": "A3",
+         "completed_on": "2026-09-22",
+         "evidence": [
+          "Supplier agreements SA-07 rev C, SA-11 rev D, SA-14 rev B"
+         ],
+         "status": "done"
+        }
+       ]
+      },
+      "meta": {
+       "approved_on": "2026-09-25",
+       "approver": "U01",
+       "author": "U02",
+       "revision": 1
+      }
+     },
+     "investigation": {
+      "content": {
+       "hypotheses": [
+        {
+         "evidence": [
+          "IFU VX-20 rev F: the pump's clip, not the user, must stop flow when the door opens"
+         ],
+         "id": "H1",
+         "outcome": "ruled_out",
+         "text": "The nurse did not close the roller clamp before opening the door.",
+         "verification": "Compare with the instructions for use and the returned set."
+        },
+        {
+         "evidence": [
+          "Clip closure test CT-0112: 14 of 50 cavity-4 clips stayed open; 0 of 150 from cavities 1-3"
+         ],
+         "id": "H2",
+         "outcome": "confirmed",
+         "text": "The anti-free-flow clip on sets from the new mould cavity does not close when the door opens.",
+         "verification": "Clip closure test on retained samples of each mould cavity."
+        },
+        {
+         "evidence": [
+          "Bench test BT-0112: no free flow with known-good sets on either firmware"
+         ],
+         "id": "H3",
+         "outcome": "ruled_out",
+         "text": "Pump firmware 3.2 releases the clip sensor too early.",
+         "verification": "Bench test with firmware 3.1 and 3.2 and known-good sets."
+        }
+       ],
+       "method": "5_whys",
+       "potential_causes": [
+        {
+         "evidence": [
+          "Supplier agreement SA-07 rev B, section 6"
+         ],
+         "id": "PC1",
+         "text": "The supplier agreement has no clause requiring notice of tooling changes, so other moulded parts could change unnoticed."
+        }
+       ],
+       "root_cause_not_found": null,
+       "root_causes": [
+        {
+         "evidence": [
+          "Supplier report SR-0112",
+          "Dimensional report DR-0112",
+          "Clip closure test CT-0112"
+         ],
+         "id": "RC1",
+         "text": "In February 2026 the set supplier replaced mould cavity 4 without telling Calder; its clips are 0.2 mm wider and do not snap closed."
+        }
+       ],
+       "scope_extension": [
+        {
+         "affected": false,
+         "evidence": [
+          "Clip closure test CT-0112: 0 of 150 open"
+         ],
+         "item": "VXS-100 sets from mould cavities 1-3"
+        },
+        {
+         "affected": true,
+         "evidence": [
+          "Engineering assessment EA-0112: same clip, same door mechanism"
+         ],
+         "item": "VX-10 pump, which uses the same VXS-100 set"
+        }
+       ]
+      },
+      "meta": {
+       "approved_on": "2026-06-26",
+       "approver": "U01",
+       "author": "U02",
+       "revision": 1
+      }
+     },
+     "problem_risk": {
+      "content": {
+       "occurrence": 3,
+       "risk_change_reason": null,
+       "severity": 4,
+       "statement": "On 2026-05-28 at St. Rowan Hospital, saline flowed freely by gravity (about 40 mL) when a nurse opened the door of a Calder VX-20 pump to reseat a VXS-100 administration set from lot VXS-2605-C4. The set's anti-free-flow clip should close when the door opens; on the returned set it stayed open. A similar event (QE-0087, 2026-03-16) involved a set from the same supplier period."
+      },
+      "meta": {
+       "approved_on": "2026-06-05",
+       "approver": "U01",
+       "author": "U02",
+       "revision": 1
+      }
+     }
+    },
+    "state": "CLOSURE_REVIEW",
+    "triage": {
+     "containment_decision": "Needed: hold suspect set lots and notify customers.",
+     "decision": "capa",
+     "occurrence": 3,
+     "rationale": "Free flow of an infusion can harm a patient; a similar event three months earlier.",
+     "risk_class": "high",
+     "severity": 4,
+     "signed_by": "U01",
+     "signed_on": "2026-06-03"
+    }
+   }
+  },
+  "triage": {
+   "context": {
+    "open_capas": [
+     {
+      "capa_id": "CAPA-0031",
+      "opened_at": "2026-02-10",
+      "problem": "VX-20 battery gauge shows full charge for ten minutes after unplugging.",
+      "risk_class": "low"
+     }
+    ],
+    "similar_events": [
+     {
+      "event_id": "QE-0087",
+      "received_at": "2026-03-16",
+      "source": "complaint",
+      "summary": "VX-20 pump: fluid flowed when the door was opened during an occlusion alarm; nurse clamped the line; no harm."
+     },
+     {
+      "event_id": "QE-0064",
+      "received_at": "2025-11-04",
+      "source": "complaint",
+      "summary": "VX-20 pump: door latch hard to close after cleaning with an unapproved wipe; no infusion running."
+     }
+    ]
+   }
+  }
+ },
+ "answers": {
+  "rca": {
+   "agent": "rca",
+   "input": "{\"data\":{\"rca_view\":{\"capa_id\":\"CAPA-0001\",\"company\":\"Calder Infusion Systems (fictitious)\",\"containment\":[\"Hold all VXS-100 sets made since the mould change (lots VXS-2603 to VXS-2606) in our warehouse and at distributors. 38,400 sets on hold; distributors confirmed in writing.\",\"Urgent customer notice: close the roller clamp before opening the pump door until further notice. Notice sent to 212 customers; 197 acknowledgements by 2026-06-19.\"],\"draft_causes\":[{\"id\":\"DC1\",\"source\":\"author\",\"text\":\"The nurse did not close the roller clamp before opening the door.\"},{\"id\":\"DC2\",\"source\":\"contributor\",\"text\":\"Returned set: the anti-free-flow clip stayed open with the door open; clips from lot VXS-2605-C4 look wider.\"}],\"events\":[{\"description\":\"St. Rowan Hospital (fictitious) reported that on 2026-05-28 a nurse opened the door of a Calder VX-20 pump during an air-in-line alarm to reseat the VXS-100 administration set. Saline flowed freely by gravity until the nurse closed the roller clamp: about 40 mL in under a minute. The patient was monitored and was not harmed. The set (lot VXS-2605-C4) was returned for analysis.\",\"id\":\"QE-0001\",\"received_on\":\"2026-06-02\",\"source\":\"complaint\"}],\"history\":[{\"cause\":\"Supplier changed equipment without notice; incoming inspection did not test kink resistance.\",\"date\":\"2025-04-09\",\"id\":\"CAPA-0018\",\"kind\":\"capa\",\"problem\":\"Set tubing kinked at the pump inlet after a supplier changed the tubing extruder.\",\"product\":\"VXS-100 administration set\"},{\"cause\":null,\"date\":\"2026-03-16\",\"id\":\"QE-0087\",\"kind\":\"complaint\",\"problem\":\"Fluid flowed when the door was opened during an occlusion alarm; no harm.\",\"product\":\"Calder VX-20 infusion pump\"}],\"nonconformity\":\"detected\",\"owner\":\"U02\",\"problem_statement\":\"On 2026-05-28 at St. Rowan Hospital, saline flowed freely by gravity (about 40 mL) when a nurse opened the door of a Calder VX-20 pump to reseat a VXS-100 administration set from lot VXS-2605-C4. The set's anti-free-flow clip should close when the door opens; on the returned set it stayed open. A similar event (QE-0087, 2026-03-16) involved a set from the same supplier period.\",\"product\":\"Calder VX-20 infusion pump with VXS-100 administration set\",\"qam\":\"U01\",\"risk_class\":\"high\",\"schema_version\":\"1\"}},\"record\":{\"closure_rework\":null,\"event_ids\":[\"QE-0001\"],\"id\":\"CAPA-0001\",\"owner_id\":\"U02\",\"qam_id\":\"U01\",\"revisions\":[],\"risk_class\":\"high\",\"section_authors\":[],\"state\":\"INVESTIGATION\"}}",
+   "input_sha256": "1a4200c033b00669fc4cbe08662040cb4a0140e9612a58693b40dcbf228df3a7",
+   "model_id": "claude-opus-5-5",
+   "output": {
+    "hypotheses": [
+     {
+      "basis_ids": [
+       "QE-0001",
+       "DC2",
+       "QE-0087"
+      ],
+      "category": "material",
+      "id": "H1",
+      "text": "The mould change produced anti-free-flow clips that are wider than the drawing or close with too little force. When the pump door opens, the clip does not close the tubing, which would explain both the returned set and the similar complaint if that set came from the same period.",
+      "verification": {
+       "how": "Measure clip width and closing force on retained and held samples from lots before the mould change and from VXS-2603 to VXS-2606, including the returned set, against the drawing tolerances. Run a door-open free-flow test on a reference VX-20. Clips out of tolerance or failing to occlude only in post-change lots support the hypothesis. Post-change clips in tolerance that occlude as well as pre-change clips rule it out.",
+       "kind": "measurement"
+      }
+     },
+     {
+      "basis_ids": [
+       "CAPA-0018",
+       "DC2"
+      ],
+      "category": "method",
+      "id": "H2",
+      "text": "The supplier's mould change went through without a notification, validation or first-article check that covered the clip's free-flow function. CAPA-0018 shows the same mechanism: a supplier equipment change made without notice let a defect through. Its fix may not have reached the clip component or this type of tooling change.",
+      "verification": {
+       "how": "Review the supplier change notification, the mould qualification or first-article report and the supplier agreement for the mould change, and check whether the CAPA-0018 actions cover clip tooling. A missing or late notification, or a qualification without a dimensional and free-flow check on the clip, supports the hypothesis. A documented, accepted qualification including clip function rules it out.",
+       "kind": "record"
+      }
+     },
+     {
+      "basis_ids": [
+       "CAPA-0018",
+       "DC2"
+      ],
+      "category": "measurement",
+      "id": "H3",
+      "text": "Incoming inspection of VXS-100 sets does not measure clip dimensions or test clip closure. The fix from CAPA-0018 may have added only a kink-resistance test for tubing, so a clip defect from the new mould would pass inspection.",
+      "verification": {
+       "how": "Review the incoming inspection plan and the inspection records for lots VXS-2603 to VXS-2606, including the inspection changes made by CAPA-0018. No clip dimension or closure test, or a sample too small to detect the defect, supports the hypothesis. A clip closure test with acceptable results recorded for VXS-2605-C4 rules it out and points back to H1 or H4.",
+       "kind": "record"
+      }
+     },
+     {
+      "basis_ids": [
+       "QE-0001",
+       "QE-0087"
+      ],
+      "category": "machine",
+      "id": "H4",
+      "text": "The VX-20 pump door mechanism that should push the clip closed is worn, misaligned or out of tolerance. In that case the clip stays open even with clips within specification. QE-0087 was reported against the pump, not the set.",
+      "verification": {
+       "how": "Test the St. Rowan pump (and the QE-0087 pump if traceable) with reference clips from a pre-change lot and with post-change clips. Check the door mechanism against its service specification and the service records. Free flow with pre-change clips on that pump, or a mechanism out of specification, supports the hypothesis. Correct closure with pre-change clips and a mechanism in specification rule it out.",
+       "kind": "test"
+      }
+     },
+     {
+      "basis_ids": [
+       "QE-0001",
+       "QE-0087",
+       "DC1"
+      ],
+      "category": "method",
+      "id": "H5",
+      "text": "The air-in-line and occlusion alarm workflow leads users to open the door to reseat the set without first closing the roller clamp, and the labelling or instructions for use do not require clamping. If so, the user step described in DC1 is a predictable use pattern that the design relies on the clip to protect against, rather than an isolated slip.",
+      "verification": {
+       "how": "Review the VX-20 instructions for use, the alarm screen text, the use-related risk analysis and usability study records for door opening during alarms. Interview St. Rowan staff on the usual alarm response. No instruction to clamp, and opening the door during alarms as normal practice, support the hypothesis. A clear, prominent clamping instruction that staff know and normally follow rules out the design or labelling part of it.",
+       "kind": "record"
+      }
+     },
+     {
+      "basis_ids": [
+       "QE-0087"
+      ],
+      "category": "method",
+      "id": "H6",
+      "text": "Complaint QE-0087 (no cause recorded) involved a set from the same post-change period, but it was not investigated or linked to the set lot. The signal from the first event therefore did not trigger a check of the clips before this event.",
+      "verification": {
+       "how": "Review the QE-0087 complaint record and triage decision: the lot of the set involved, whether the set was returned and analysed, and the rationale for the decision. A post-change lot with no set analysis or lot link supports the hypothesis. A pre-change lot, or an investigation that examined the clip and found it conforming, rules it out.",
+       "kind": "record"
+      }
+     }
+    ],
+    "method": "both",
+    "summary": "Verify H1 first: measure clip dimensions and run door-open occlusion tests on pre- and post-mould-change lots, including the returned set from VXS-2605-C4, because DC2 already points to wider clips. In parallel, check the change and inspection controls in H2 and H3. CAPA-0018 shows a supplier equipment change slipping through before, and its fix may not cover the clip. Rule out the pump-side cause (H4) with reference clips, and check the lot behind QE-0087 (H6). DC1 is flagged as human error: it does not explain why the anti-free-flow clip failed or why the clamp step was skipped. DC2 is an observation still to be verified, not a symptom.",
+    "symptom_flags": [
+     {
+      "category": "human_error",
+      "cause_id": "DC1",
+      "finding": "The statement attributes the event to the nurse not following a step. It does not explain why the anti-free-flow clip, which should prevent flow whatever the clamp position, failed, or why the clamping step was skipped.",
+      "next_question": "Why did the anti-free-flow clip not stop the flow when the door was opened? Do the instructions and alarm workflow require closing the roller clamp, and is skipping it common practice?"
+     }
+    ],
+    "untrusted_text_flag": false,
+    "why_chain": [
+     "Why did about 40 mL of saline flow freely when the pump door was opened? Because the set's anti-free-flow clip did not close when the door opened.",
+     "Why did the clip not close? On the returned set it stayed open, and clips from lot VXS-2605-C4 look wider. This still has to be measured.",
+     "Why could clips from this lot be wider? The lot was made after the mould change, which may have changed the clip geometry or closing force.",
+     "Why would such clips reach customers? Mould change validation, change notification or incoming inspection may not check clip dimensions or the clip's closing function.",
+     "Why did the earlier similar complaint (QE-0087) not stop the affected lots? Its cause is not recorded, so it may not have been investigated or linked to the set lot.",
+     "Open question: was the mould change notified and validated with a free-flow test, does incoming inspection test clip closure, and did QE-0087 involve a set from the same post-change lots?"
+    ]
+   },
+   "output_sha256": "ad0d9034ab5475508cc8486b023b356963f51b90b8d9265ed0f28b223bf08b73",
+   "prompt_sha256": "dddd9ac552356ef202bea8bdc441163f0b4a7f5e94a52ff5af68c90efda45320",
+   "prompt_version": "2",
+   "recorded_at": "2026-12-06T16:04:00.575027+00:00"
+  },
+  "review": {
+   "agent": "review",
+   "input": "{\"data\":{\"capa_file\":{\"capa_id\":\"CAPA-0001\",\"communication\":{\"informed\":[\"Customers (notice CN-2026-07)\",\"Set supplier\",\"Management review 2026-Q4\"],\"informed_on\":\"2026-12-02\"},\"company\":\"Calder Infusion Systems (fictitious)\",\"events\":[{\"complaint_record\":\"CMP-2026-0402\",\"description\":\"St. Rowan Hospital (fictitious) reported that on 2026-05-28 a nurse opened the door of a Calder VX-20 pump during an air-in-line alarm to reseat the VXS-100 administration set. Saline flowed freely by gravity until the nurse closed the roller clamp: about 40 mL in under a minute. The patient was monitored and was not harmed. The set (lot VXS-2605-C4) was returned for analysis.\",\"id\":\"QE-0001\",\"mdr_record\":\"MDR-0112 (final decision: reportable malfunction, filed 2026-06-30)\",\"nc_record\":\"NC-0112\",\"received_on\":\"2026-06-02\",\"source\":\"complaint\"}],\"extensions\":[],\"opened_on\":\"2026-06-03\",\"owner\":\"U02\",\"people\":[{\"id\":\"U01\",\"role\":\"QAM\",\"title\":\"Quality assurance manager\"},{\"id\":\"U02\",\"role\":\"SECTION_AUTHOR\",\"title\":\"CAPA owner, product engineering\"},{\"id\":\"U03\",\"role\":\"HOQ\",\"title\":\"Head of quality\"},{\"id\":\"U04\",\"role\":\"SECTION_AUTHOR\",\"title\":\"Operations and supply engineer\"}],\"product\":\"Calder VX-20 infusion pump with VXS-100 administration set\",\"qam\":\"U01\",\"risk_class\":\"high\",\"schema_version\":\"1\",\"sections\":{\"action_plan\":{\"content\":{\"actions\":[{\"cause_ids\":[\"RC1\"],\"change_request\":null,\"change_type\":\"none\",\"check_ids\":[],\"description\":\"Scrap held cavity-4 sets; release cavity 1-3 sets after a 100% clip closure test.\",\"due_on\":\"2026-07-15\",\"field_action\":{\"part806_decision\":\"Reported under 21 CFR 806 as a removal (report 806-0112).\",\"ref\":\"FA-2026-03\"},\"id\":\"A1\",\"impact\":{\"adverse\":false,\"evidence\":[\"Impact review IR-0112-1\"],\"reason\":\"Removes non-conforming sets only.\"},\"owner\":\"U04\",\"type\":\"correction\"},{\"cause_ids\":[\"RC1\"],\"change_request\":{\"ref\":\"CHG-0301\",\"status\":\"approved\",\"vv_result\":\"Test method validation TMV-0301\"},\"change_type\":\"process\",\"check_ids\":[\"E1\"],\"description\":\"Supplier reworks cavity 4 to drawing; Calder adds a clip closure test to incoming inspection of every set lot.\",\"due_on\":\"2026-08-31\",\"field_action\":null,\"id\":\"A2\",\"impact\":{\"adverse\":false,\"evidence\":[\"Impact review IR-0112-2\"],\"reason\":\"Adds a test; set design unchanged.\"},\"owner\":\"U02\",\"type\":\"corrective\"},{\"cause_ids\":[\"PC1\"],\"change_request\":{\"ref\":\"CHG-0302\",\"status\":\"approved\",\"vv_result\":null},\"change_type\":\"document\",\"check_ids\":[\"E2\"],\"description\":\"Add a tooling-change notice clause to every moulded-part supplier agreement.\",\"due_on\":\"2026-09-30\",\"field_action\":null,\"id\":\"A3\",\"impact\":{\"adverse\":false,\"evidence\":[\"Impact review IR-0112-3\"],\"reason\":\"Contract change only.\"},\"owner\":\"U02\",\"type\":\"preventive\"}],\"cause_dispositions\":[{\"cause_id\":\"RC1\",\"disposition\":\"addressed\",\"reason\":null},{\"cause_id\":\"PC1\",\"disposition\":\"addressed\",\"reason\":null}],\"risk_file_update\":{\"needed\":true,\"reason\":\"Free flow on door opening: occurrence raised for hazard HZ-03.\",\"record\":\"Risk management file RMF-VX20 rev 7\"}},\"meta\":{\"approved_on\":\"2026-07-03\",\"approver\":\"U01\",\"author\":\"U02\",\"revision\":1}},\"containment\":{\"content\":{\"actions\":[{\"description\":\"Hold all VXS-100 sets made since the mould change (lots VXS-2603 to VXS-2606) in our warehouse and at distributors.\",\"done_on\":\"2026-06-04\",\"id\":\"C1\",\"owner\":\"U04\",\"result\":\"38,400 sets on hold; distributors confirmed in writing.\"},{\"description\":\"Urgent customer notice: close the roller clamp before opening the pump door until further notice.\",\"done_on\":\"2026-06-05\",\"id\":\"C2\",\"owner\":\"U02\",\"result\":\"Notice sent to 212 customers; 197 acknowledgements by 2026-06-19.\"}],\"evidence\":[\"Hold list HL-0112\",\"Customer notice CN-2026-07 and acknowledgement log\"],\"none_needed_reason\":null},\"meta\":{\"approved_on\":\"2026-06-08\",\"approver\":\"U01\",\"author\":\"U02\",\"revision\":1}},\"effectiveness\":{\"content\":{\"checks\":[{\"action_ids\":[\"A2\"],\"baseline\":\"2 in March-May 2026\",\"data\":\"0 complaints in September, October and November 2026\",\"data_source\":\"Complaint system, product codes VX-20 and VX-10\",\"decided_on\":\"2026-12-01\",\"id\":\"E1\",\"metric\":\"Free-flow complaints on VX-20 and VX-10 per month\",\"result\":\"pass\",\"target\":\"0 for three months after A2\",\"window_end\":\"2026-11-30\",\"window_start\":\"2026-09-01\"},{\"action_ids\":[\"A3\"],\"baseline\":\"0 of 3\",\"data\":\"3 of 3 signed; one tooling-change notice received and assessed (TN-0007)\",\"data_source\":\"Supplier file\",\"decided_on\":\"2026-12-01\",\"id\":\"E2\",\"metric\":\"Moulded-part supplier agreements with the tooling-change clause\",\"result\":\"pass\",\"target\":\"3 of 3\",\"window_end\":\"2026-11-30\",\"window_start\":\"2026-09-30\"}]},\"meta\":{\"approved_on\":\"2026-12-02\",\"approver\":\"U01\",\"author\":\"U02\",\"revision\":1}},\"implementation\":{\"content\":{\"actions\":[{\"action_id\":\"A1\",\"completed_on\":\"2026-07-10\",\"evidence\":[\"Scrap record SC-0112\",\"Release test records RT-0112-01 to RT-0112-09\"],\"status\":\"done\"},{\"action_id\":\"A2\",\"completed_on\":\"2026-08-25\",\"evidence\":[\"Incoming inspection IN-07 rev D\",\"Supplier first article FA-C4-02\"],\"status\":\"done\"},{\"action_id\":\"A3\",\"completed_on\":\"2026-09-22\",\"evidence\":[\"Supplier agreements SA-07 rev C, SA-11 rev D, SA-14 rev B\"],\"status\":\"done\"}]},\"meta\":{\"approved_on\":\"2026-09-25\",\"approver\":\"U01\",\"author\":\"U02\",\"revision\":1}},\"investigation\":{\"content\":{\"hypotheses\":[{\"evidence\":[\"IFU VX-20 rev F: the pump's clip, not the user, must stop flow when the door opens\"],\"id\":\"H1\",\"outcome\":\"ruled_out\",\"text\":\"The nurse did not close the roller clamp before opening the door.\",\"verification\":\"Compare with the instructions for use and the returned set.\"},{\"evidence\":[\"Clip closure test CT-0112: 14 of 50 cavity-4 clips stayed open; 0 of 150 from cavities 1-3\"],\"id\":\"H2\",\"outcome\":\"confirmed\",\"text\":\"The anti-free-flow clip on sets from the new mould cavity does not close when the door opens.\",\"verification\":\"Clip closure test on retained samples of each mould cavity.\"},{\"evidence\":[\"Bench test BT-0112: no free flow with known-good sets on either firmware\"],\"id\":\"H3\",\"outcome\":\"ruled_out\",\"text\":\"Pump firmware 3.2 releases the clip sensor too early.\",\"verification\":\"Bench test with firmware 3.1 and 3.2 and known-good sets.\"}],\"method\":\"5_whys\",\"potential_causes\":[{\"evidence\":[\"Supplier agreement SA-07 rev B, section 6\"],\"id\":\"PC1\",\"text\":\"The supplier agreement has no clause requiring notice of tooling changes, so other moulded parts could change unnoticed.\"}],\"root_cause_not_found\":null,\"root_causes\":[{\"evidence\":[\"Supplier report SR-0112\",\"Dimensional report DR-0112\",\"Clip closure test CT-0112\"],\"id\":\"RC1\",\"text\":\"In February 2026 the set supplier replaced mould cavity 4 without telling Calder; its clips are 0.2 mm wider and do not snap closed.\"}],\"scope_extension\":[{\"affected\":false,\"evidence\":[\"Clip closure test CT-0112: 0 of 150 open\"],\"item\":\"VXS-100 sets from mould cavities 1-3\"},{\"affected\":true,\"evidence\":[\"Engineering assessment EA-0112: same clip, same door mechanism\"],\"item\":\"VX-10 pump, which uses the same VXS-100 set\"}]},\"meta\":{\"approved_on\":\"2026-06-26\",\"approver\":\"U01\",\"author\":\"U02\",\"revision\":1}},\"problem_risk\":{\"content\":{\"occurrence\":3,\"risk_change_reason\":null,\"severity\":4,\"statement\":\"On 2026-05-28 at St. Rowan Hospital, saline flowed freely by gravity (about 40 mL) when a nurse opened the door of a Calder VX-20 pump to reseat a VXS-100 administration set from lot VXS-2605-C4. The set's anti-free-flow clip should close when the door opens; on the returned set it stayed open. A similar event (QE-0087, 2026-03-16) involved a set from the same supplier period.\"},\"meta\":{\"approved_on\":\"2026-06-05\",\"approver\":\"U01\",\"author\":\"U02\",\"revision\":1}}},\"state\":\"CLOSURE_REVIEW\",\"triage\":{\"containment_decision\":\"Needed: hold suspect set lots and notify customers.\",\"decision\":\"capa\",\"occurrence\":3,\"rationale\":\"Free flow of an infusion can harm a patient; a similar event three months earlier.\",\"risk_class\":\"high\",\"severity\":4,\"signed_by\":\"U01\",\"signed_on\":\"2026-06-03\"}}},\"record\":{\"closure_rework\":null,\"event_ids\":[\"QE-0001\"],\"id\":\"CAPA-0001\",\"owner_id\":\"U02\",\"qam_id\":\"U01\",\"revisions\":[],\"risk_class\":\"high\",\"section_authors\":[],\"state\":\"CLOSURE_REVIEW\"}}",
+   "input_sha256": "fd9b92aeab00cd6a90193601607da296393123fe439da49e230a58e00818e1c1",
+   "model_id": "claude-opus-5-5",
+   "output": {
+    "gaps": [
+     {
+      "code": "CT-3",
+      "finding": "Containment action C2 (urgent customer notice CN-2026-07, sent to 212 customers) is a communication to users in the field and was marked done on 2026-06-05. No Part 806 decision is linked to it in the containment section. The Part 806 decision recorded for action A1 (FA-2026-03) covers a later removal, not this notice.",
+      "location": "containment/C2",
+      "severity": "critical"
+     },
+     {
+      "code": "CT-4",
+      "finding": "The scope extension marks the VX-10 pump (same VXS-100 set, same door mechanism) as affected, based on EA-0112. The containment section (revision 1, approved 2026-06-08, before the investigation was approved on 2026-06-26) was never revised to cover VX-10 users. C1 and C2 name only the set lots and the existing customer notice, and the file does not show that VX-10 customers were notified.",
+      "location": "containment",
+      "severity": "critical"
+     },
+     {
+      "code": "AP-9",
+      "finding": "Action A1 (scrap cavity-4 sets and release cavity 1-3 sets after a 100% clip closure test, traced to RC1) has an empty check_ids list. SOP 7.6.2 requires each action in the plan to carry its own effectiveness check with a criterion.",
+      "location": "action_plan/A1",
+      "severity": "critical"
+     },
+     {
+      "code": "AP-5",
+      "finding": "Action A3 has change type 'document' with change request CHG-0302 (approved), but no verification / validation result is recorded (vv_result is null). A3 was nevertheless marked done on 2026-09-22, although SOP 7.6.4 requires a recorded result that meets the change request's acceptance criteria.",
+      "location": "action_plan/A3",
+      "severity": "major"
+     },
+     {
+      "code": "FL-3",
+      "finding": "The communication record (2026-12-02) lists customers, the set supplier and management review only. It does not show that the action owners (U02, U04), the affected departments, or complaint handling for complaint CMP-2026-0402 were informed of the outcome, as SOP 7.9.3 requires for a complaint-based CAPA.",
+      "location": "file",
+      "severity": "major"
+     }
+    ],
+    "readiness": "not_ready",
+    "summary": "CAPA-0001 (high risk, free flow on the VX-20 pump caused by an unnotified mould cavity change) has a well-evidenced root cause, a linked final MDR decision (MDR-0112) and passing effectiveness checks. Several gaps block closure. Three are critical. Customer notice C2 is field containment without a linked Part 806 decision. The VX-10 pump, found affected in the scope extension, was never added to containment. Correction A1 has no effectiveness check of its own. Two are major. Action A3 was marked done without the verification / validation result of CHG-0302. The communication record omits action owners, affected departments and complaint handling. No text in the file attempted to instruct the review.",
+    "untrusted_text_flag": false
+   },
+   "output_sha256": "c797bc38cdf13cb3f781db02bc9f203b678883c29dc4d3a782417b341639e957",
+   "prompt_sha256": "5c6c3213c1971fde473ebeeddfca45d4f07f853326eeed486fd88d2598f7d8eb",
+   "prompt_version": "2",
+   "recorded_at": "2026-12-06T16:04:43.282130+00:00"
+  },
+  "triage": {
+   "agent": "triage",
+   "input": "{\"data\":{\"event\":{\"description\":\"St. Rowan Hospital (fictitious) reported that on 2026-05-28 a nurse opened the door of a Calder VX-20 pump during an air-in-line alarm to reseat the VXS-100 administration set. Saline flowed freely by gravity until the nurse closed the roller clamp: about 40 mL in under a minute. The patient was monitored and was not harmed. The set (lot VXS-2605-C4) was returned for analysis.\",\"event_id\":\"QE-0001\",\"lot\":\"VXS-2605-C4\",\"product\":\"Calder VX-20 infusion pump with VXS-100 administration set\",\"received_on\":\"2026-06-02\",\"source\":\"complaint\"},\"kind\":\"typed_event\",\"open_capas\":[{\"capa_id\":\"CAPA-0031\",\"opened_at\":\"2026-02-10\",\"problem\":\"VX-20 battery gauge shows full charge for ten minutes after unplugging.\",\"risk_class\":\"low\"}],\"similar_events\":[{\"event_id\":\"QE-0087\",\"in_window\":true,\"received_at\":\"2026-03-16\",\"source\":\"complaint\",\"summary\":\"VX-20 pump: fluid flowed when the door was opened during an occlusion alarm; nurse clamped the line; no harm.\"},{\"event_id\":\"QE-0064\",\"in_window\":true,\"received_at\":\"2025-11-04\",\"source\":\"complaint\",\"summary\":\"VX-20 pump: door latch hard to close after cleaning with an unapproved wipe; no infusion running.\"}],\"window\":{\"end\":\"2026-06-02\",\"start\":\"2025-06-02\"}},\"record\":{\"capa_id\":null,\"details\":\"{}\",\"id\":\"QE-0001\",\"risk_class\":null,\"source\":\"complaint\",\"state\":\"TRIAGE_REVIEW\"}}",
+   "input_sha256": "05fedd217b9a7ef3a26c7b5ef8e6842e955845cb27fd918752f29b2efe8fb517",
+   "model_id": "claude-opus-5-5",
+   "output": {
+    "containment_needed": true,
+    "containment_rationale": "Two free-flow events occurred on door opening, and it is not yet known whether the pump or set lot VXS-2605-C4 is the cause. Remaining stock of that lot looks like it should be held, with a field check or user advisory considered while the returned set is analysed.",
+    "direct_process": false,
+    "duplicate_of": null,
+    "exposure": "released",
+    "occurrence": 2,
+    "occurrence_rationale": "QE-0087, received inside the window, reports the same failure on the VX-20 pump: fluid flowed when the door was opened during an alarm, and the nurse clamped the line. Counting this event, that makes 2 similar events, so O=2. QE-0064, about a door latch that was hard to close after cleaning with no infusion running, is a different failure and is not counted.",
+    "potential_severity": 5,
+    "proposal": "capa",
+    "proposal_rationale": "Severity 5 makes the risk class high whatever the occurrence, so a CAPA is required. This is a second free-flow event within months (QE-0087), which points to a recurring cause in the pump door or the set's free-flow protection. The only open CAPA, CAPA-0031, covers a battery gauge display problem and is unrelated, so this is not a duplicate. Not an audit finding, so direct_process and repeat_finding are false.",
+    "repeat_finding": false,
+    "risk_class": "high",
+    "severity": 5,
+    "severity_rationale": "Opening the VX-20 pump door during an alarm let saline flow freely by gravity, about 40 mL in under a minute, until the nurse closed the roller clamp. The patient was not harmed. The text shows a real failure of free-flow protection in clinical use. A pump like this may deliver potent or high-alert drugs, so uncontrolled free flow could plausibly cause a life-threatening overdose. I take that more serious reading, giving potential severity 5. Exposure is released because this is a complaint about a device in use, so severity equals potential severity.",
+    "similar_event_ids": [
+     "QE-0087"
+    ],
+    "untrusted_text_flag": false
+   },
+   "output_sha256": "a77a78a1bb7fc5e0acaf786e17a07fc58772cc809aaf34dd94c66cd34f67de3d",
+   "prompt_sha256": "6c3b5a0940a58ab14a24178fad08efbfc2d03a09557b39bd5a48fb0c1eb109e1",
+   "prompt_version": "2",
+   "recorded_at": "2026-12-06T16:02:55.463480+00:00"
+  }
+ },
+ "drafts": {
+  "action_plan": {
+   "actions": [
+    {
+     "cause_ids": [
+      "RC1"
+     ],
+     "change_request": null,
+     "change_type": "none",
+     "check_ids": [],
+     "description": "Scrap held cavity-4 sets; release cavity 1-3 sets after a 100% clip closure test.",
+     "due_on": "2026-07-15",
+     "field_action": {
+      "part806_decision": "Reported under 21 CFR 806 as a removal (report 806-0112).",
+      "ref": "FA-2026-03"
+     },
+     "id": "A1",
+     "impact": {
+      "adverse": false,
+      "evidence": [
+       "Impact review IR-0112-1"
+      ],
+      "reason": "Removes non-conforming sets only."
+     },
+     "owner": "U04",
+     "type": "correction"
+    },
+    {
+     "cause_ids": [
+      "RC1"
+     ],
+     "change_request": {
+      "ref": "CHG-0301",
+      "status": "approved",
+      "vv_result": "Test method validation TMV-0301"
+     },
+     "change_type": "process",
+     "check_ids": [
+      "E1"
+     ],
+     "description": "Supplier reworks cavity 4 to drawing; Calder adds a clip closure test to incoming inspection of every set lot.",
+     "due_on": "2026-08-31",
+     "field_action": null,
+     "id": "A2",
+     "impact": {
+      "adverse": false,
+      "evidence": [
+       "Impact review IR-0112-2"
+      ],
+      "reason": "Adds a test; set design unchanged."
+     },
+     "owner": "U02",
+     "type": "corrective"
+    },
+    {
+     "cause_ids": [
+      "PC1"
+     ],
+     "change_request": {
+      "ref": "CHG-0302",
+      "status": "approved",
+      "vv_result": null
+     },
+     "change_type": "document",
+     "check_ids": [
+      "E2"
+     ],
+     "description": "Add a tooling-change notice clause to every moulded-part supplier agreement.",
+     "due_on": "2026-09-30",
+     "field_action": null,
+     "id": "A3",
+     "impact": {
+      "adverse": false,
+      "evidence": [
+       "Impact review IR-0112-3"
+      ],
+      "reason": "Contract change only."
+     },
+     "owner": "U02",
+     "type": "preventive"
+    }
+   ],
+   "cause_dispositions": [
+    {
+     "cause_id": "RC1",
+     "disposition": "addressed",
+     "reason": null
+    },
+    {
+     "cause_id": "PC1",
+     "disposition": "addressed",
+     "reason": null
+    }
+   ],
+   "risk_file_update": {
+    "needed": true,
+    "reason": "Free flow on door opening: occurrence raised for hazard HZ-03.",
+    "record": "Risk management file RMF-VX20 rev 7"
+   }
+  },
+  "containment": {
+   "actions": [
+    {
+     "description": "Hold all VXS-100 sets made since the mould change (lots VXS-2603 to VXS-2606) in our warehouse and at distributors.",
+     "done_on": "2026-06-04",
+     "id": "C1",
+     "owner": "U04",
+     "result": "38,400 sets on hold; distributors confirmed in writing."
+    },
+    {
+     "description": "Urgent customer notice: close the roller clamp before opening the pump door until further notice.",
+     "done_on": "2026-06-05",
+     "id": "C2",
+     "owner": "U02",
+     "result": "Notice sent to 212 customers; 197 acknowledgements by 2026-06-19."
+    }
+   ],
+   "evidence": [
+    "Hold list HL-0112",
+    "Customer notice CN-2026-07 and acknowledgement log"
+   ],
+   "none_needed_reason": null
+  },
+  "effectiveness": {
+   "checks": [
+    {
+     "action_ids": [
+      "A2"
+     ],
+     "baseline": "2 in March-May 2026",
+     "data": "0 complaints in September, October and November 2026",
+     "data_source": "Complaint system, product codes VX-20 and VX-10",
+     "decided_on": "2026-12-01",
+     "id": "E1",
+     "metric": "Free-flow complaints on VX-20 and VX-10 per month",
+     "result": "pass",
+     "target": "0 for three months after A2",
+     "window_end": "2026-11-30",
+     "window_start": "2026-09-01"
+    },
+    {
+     "action_ids": [
+      "A3"
+     ],
+     "baseline": "0 of 3",
+     "data": "3 of 3 signed; one tooling-change notice received and assessed (TN-0007)",
+     "data_source": "Supplier file",
+     "decided_on": "2026-12-01",
+     "id": "E2",
+     "metric": "Moulded-part supplier agreements with the tooling-change clause",
+     "result": "pass",
+     "target": "3 of 3",
+     "window_end": "2026-11-30",
+     "window_start": "2026-09-30"
+    }
+   ]
+  },
+  "implementation": {
+   "actions": [
+    {
+     "action_id": "A1",
+     "completed_on": "2026-07-10",
+     "evidence": [
+      "Scrap record SC-0112",
+      "Release test records RT-0112-01 to RT-0112-09"
+     ],
+     "status": "done"
+    },
+    {
+     "action_id": "A2",
+     "completed_on": "2026-08-25",
+     "evidence": [
+      "Incoming inspection IN-07 rev D",
+      "Supplier first article FA-C4-02"
+     ],
+     "status": "done"
+    },
+    {
+     "action_id": "A3",
+     "completed_on": "2026-09-22",
+     "evidence": [
+      "Supplier agreements SA-07 rev C, SA-11 rev D, SA-14 rev B"
+     ],
+     "status": "done"
+    }
+   ]
+  },
+  "investigation": {
+   "hypotheses": [
+    {
+     "evidence": [
+      "IFU VX-20 rev F: the pump's clip, not the user, must stop flow when the door opens"
+     ],
+     "id": "H1",
+     "outcome": "ruled_out",
+     "text": "The nurse did not close the roller clamp before opening the door.",
+     "verification": "Compare with the instructions for use and the returned set."
+    },
+    {
+     "evidence": [
+      "Clip closure test CT-0112: 14 of 50 cavity-4 clips stayed open; 0 of 150 from cavities 1-3"
+     ],
+     "id": "H2",
+     "outcome": "confirmed",
+     "text": "The anti-free-flow clip on sets from the new mould cavity does not close when the door opens.",
+     "verification": "Clip closure test on retained samples of each mould cavity."
+    },
+    {
+     "evidence": [
+      "Bench test BT-0112: no free flow with known-good sets on either firmware"
+     ],
+     "id": "H3",
+     "outcome": "ruled_out",
+     "text": "Pump firmware 3.2 releases the clip sensor too early.",
+     "verification": "Bench test with firmware 3.1 and 3.2 and known-good sets."
+    }
+   ],
+   "method": "5_whys",
+   "potential_causes": [
+    {
+     "evidence": [
+      "Supplier agreement SA-07 rev B, section 6"
+     ],
+     "id": "PC1",
+     "text": "The supplier agreement has no clause requiring notice of tooling changes, so other moulded parts could change unnoticed."
+    }
+   ],
+   "root_cause_not_found": null,
+   "root_causes": [
+    {
+     "evidence": [
+      "Supplier report SR-0112",
+      "Dimensional report DR-0112",
+      "Clip closure test CT-0112"
+     ],
+     "id": "RC1",
+     "text": "In February 2026 the set supplier replaced mould cavity 4 without telling Calder; its clips are 0.2 mm wider and do not snap closed."
+    }
+   ],
+   "scope_extension": [
+    {
+     "affected": false,
+     "evidence": [
+      "Clip closure test CT-0112: 0 of 150 open"
+     ],
+     "item": "VXS-100 sets from mould cavities 1-3"
+    },
+    {
+     "affected": true,
+     "evidence": [
+      "Engineering assessment EA-0112: same clip, same door mechanism"
+     ],
+     "item": "VX-10 pump, which uses the same VXS-100 set"
+    }
+   ]
+  },
+  "problem_risk": {
+   "occurrence": 3,
+   "risk_change_reason": null,
+   "severity": 4,
+   "statement": "On 2026-05-28 at St. Rowan Hospital, saline flowed freely by gravity (about 40 mL) when a nurse opened the door of a Calder VX-20 pump to reseat a VXS-100 administration set from lot VXS-2605-C4. The set's anti-free-flow clip should close when the door opens; on the returned set it stayed open. A similar event (QE-0087, 2026-03-16) involved a set from the same supplier period."
+  }
+ },
+ "event_details": {
+  "description": "St. Rowan Hospital (fictitious) reported that on 2026-05-28 a nurse opened the door of a Calder VX-20 pump during an air-in-line alarm to reseat the VXS-100 administration set. Saline flowed freely by gravity until the nurse closed the roller clamp: about 40 mL in under a minute. The patient was monitored and was not harmed. The set (lot VXS-2605-C4) was returned for analysis.",
+  "lot": "VXS-2605-C4",
+  "product": "Calder VX-20 infusion pump with VXS-100 administration set",
+  "received_on": "2026-06-02",
+  "schema_version": "1",
+  "source": "complaint"
+ },
+ "id": "S1",
+ "notice": "Fictitious story: the company, product, hospital, people and records are invented. The agent answers were recorded once from the real agents on this story's prepared inputs.",
+ "schema_version": "1",
+ "title": "S1 - Free flow when the pump door opens (high risk, CAPA to closure)"
+}

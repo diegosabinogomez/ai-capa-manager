@@ -1,0 +1,179 @@
+# FDA warning-letter list, version 1 (spec specs/2026-11-24-warning-letters-download.md).
+# Approved, if at all, together with that spec (its Status line records the PO's decision);
+# the executor copies this file byte for byte to capa/warning_letter_list_v1.toml. Any change
+# is a new list version with its own spec.
+#
+# Versioned under the documented exception of DOMAIN_MODEL.md section 7: the slugs and the firm
+# names are public FDA records, kept here only to trace each letter to its page and to remove
+# the firm's name from extracted text. They never reach an agent's input, a prompt, an eval
+# CAPA file or any output shown to an agent (DATA-6).
+#
+# Per letter: slug = the page URL's last path part (URL = capa.warning_letters.URL_PREFIX +
+# slug); cms = the MARCS-CMS case number; issue_date = the letter's issue date; firm_name = the
+# firm's name exactly as the page's heading gives it; firm_aliases = the other forms replaced by
+# the placeholder; item_numbers = the printed numbers of every "N. Failure to" item, in page
+# order; kept_positions = the 1-based positions of the CAPA items (the only items kept).
+
+list_version = "1"
+
+[[letter]]
+slug = "fresenius-kabi-ag-671249-01042024"
+cms = "671249"
+issue_date = 2024-01-04
+firm_name = "Fresenius Kabi AG"
+firm_aliases = ["Fresenius Kabi", "Fresenius", "Kabi"]
+item_numbers = [1, 2, 3, 4, 1, 2]
+kept_positions = [1]
+
+[[letter]]
+slug = "exactech-inc-669904-01192024"
+cms = "669904"
+issue_date = 2024-01-19
+firm_name = "Exactech, Inc."
+firm_aliases = ["Exactech"]
+item_numbers = [1, 2, 3, 4]
+kept_positions = [1]
+
+[[letter]]
+slug = "beckman-coulter-inc-678042-03152024"
+cms = "678042"
+issue_date = 2024-03-15
+firm_name = "Beckman Coulter Inc."
+firm_aliases = ["Beckman Coulter", "Beckman", "Coulter"]
+item_numbers = [1, 2, 3, 4]
+kept_positions = [2]
+
+[[letter]]
+slug = "bioptimal-international-678281-04032024"
+cms = "678281"
+issue_date = 2024-04-03
+firm_name = "Bioptimal International"
+firm_aliases = ["Bioptimal"]
+item_numbers = [1, 2, 3, 4, 5, 1, 2]
+kept_positions = [2]
+
+[[letter]]
+slug = "pinnacle-labs-tennessee-llc-dba-pinnacle-biolabs-676367-04172024"
+cms = "676367"
+issue_date = 2024-04-17
+firm_name = "Pinnacle Labs of Tennessee, LLC dba Pinnacle BioLabs"
+firm_aliases = ["Pinnacle Labs of Tennessee", "Pinnacle BioLabs", "Pinnacle Labs", "BioLabs"]
+item_numbers = [1, 2, 3]
+kept_positions = [2]
+
+[[letter]]
+slug = "jiangsu-caina-medical-co-ltd-687033-07182024"
+cms = "687033"
+issue_date = 2024-07-18
+firm_name = "Jiangsu Caina Medical Co., Ltd"
+firm_aliases = ["Jiangsu Caina Medical", "Jiangsu Caina", "Caina"]
+item_numbers = [1, 2]
+kept_positions = [1]
+
+[[letter]]
+slug = "optikem-international-inc-683606-08132024"
+cms = "683606"
+issue_date = 2024-08-13
+firm_name = "Optikem International, Inc."
+firm_aliases = ["Optikem International", "Optikem"]
+item_numbers = [1, 2, 3, 4]
+kept_positions = [4]
+
+[[letter]]
+slug = "micro-x-ltd-692084-09102024"
+cms = "692084"
+issue_date = 2024-09-10
+firm_name = "Micro-X Ltd."
+firm_aliases = ["Micro-X"]
+item_numbers = [1, 2, 3, 4, 5]
+kept_positions = [3]
+
+[[letter]]
+slug = "phillips-precision-inc-697119-12092024"
+cms = "697119"
+issue_date = 2024-12-09
+firm_name = "Phillips Precision, Inc."
+firm_aliases = ["Phillips Precision", "Phillips"]
+item_numbers = [1, 2, 3, 4, 5, 6, 7, 8]
+kept_positions = [4]
+
+[[letter]]
+slug = "epicare-acquisitions-llc-702493-03212025"
+cms = "702493"
+issue_date = 2025-03-21
+firm_name = "EpiCare Acquisitions, LLC"
+firm_aliases = ["EpiCare Acquisitions", "EpiCare-Zenith", "EpiCare"]
+item_numbers = [1, 2, 3, 4, 5, 6]
+kept_positions = [3]
+
+[[letter]]
+slug = "sedecal-sa-707156-05052025"
+cms = "707156"
+issue_date = 2025-05-05
+firm_name = "Sedecal S.A."
+firm_aliases = ["Sedecal"]
+item_numbers = [1, 2, 3, 4]
+kept_positions = [1]
+
+[[letter]]
+slug = "reset-technology-corporation-704828-06092025"
+cms = "704828"
+issue_date = 2025-06-09
+firm_name = "Reset Technology Corporation"
+firm_aliases = ["Reset Technology", "ResetSmile"]
+item_numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+kept_positions = [6]
+
+[[letter]]
+slug = "onkos-surgical-inc-712573-07212025"
+cms = "712573"
+issue_date = 2025-07-21
+firm_name = "Onkos Surgical, Inc."
+firm_aliases = ["Onkos Surgical", "Onkos"]
+item_numbers = [1, 2, 3, 4, 5]
+kept_positions = [2]
+
+[[letter]]
+slug = "royal-philips-709948-09092025"
+cms = "709948"
+issue_date = 2025-09-09
+firm_name = "Royal Philips"
+firm_aliases = ["Philips Ultrasound", "Philips"]
+item_numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+kept_positions = [4, 5]
+
+[[letter]]
+slug = "envoy-medical-inc-718762-11112025"
+cms = "718762"
+issue_date = 2025-11-11
+firm_name = "Envoy Medical Inc."
+firm_aliases = ["Envoy Medical"]
+item_numbers = [1, 2, 3]
+kept_positions = [2]
+
+[[letter]]
+slug = "linemaster-switch-corporation-730215-05272026"
+cms = "730215"
+issue_date = 2026-05-27
+firm_name = "Linemaster Switch Corporation"
+firm_aliases = ["Linemaster Switch", "Linemaster"]
+item_numbers = [1, 2, 3, 4, 5]
+kept_positions = [3]
+
+[[letter]]
+slug = "nipro-renal-solutions-usa-corporation-732874-07242026"
+cms = "732874"
+issue_date = 2026-07-24
+firm_name = "Nipro Renal Solutions USA, Corporation"
+firm_aliases = ["Nipro Renal Solutions", "Nipro"]
+item_numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+kept_positions = [2]
+
+[[letter]]
+slug = "olympus-medical-systems-corporation-729208-10072026"
+cms = "729208"
+issue_date = 2026-10-07
+firm_name = "Olympus Medical Systems Corporation"
+firm_aliases = ["Olympus Medical Systems", "Olympus"]
+item_numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+kept_positions = [6, 7, 8]

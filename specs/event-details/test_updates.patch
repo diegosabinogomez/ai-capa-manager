@@ -1,0 +1,307 @@
+diff --git a/tests/product/conftest.py b/tests/product/conftest.py
+index 3de5496..e37b108 100644
+--- a/tests/product/conftest.py
++++ b/tests/product/conftest.py
+@@ -105,6 +105,18 @@ def investigation_content(cause_basis="root_cause"):
+     }
+ 
+ 
++
++def event_details(source="audit_finding", **changes):
++    """Valid details of a quality event (schema version 1); keyword arguments replace fields."""
++    details = {
++        "schema_version": "1", "source": source, "received_on": "2026-11-01",
++        "product": "Infusion pump X200", "lot": "L-4471",
++        "description": "The occlusion alarm did not sound during an infusion.",
++    }
++    details.update(changes)
++    return details
++
++
+ def save_investigation(machine, identities, capa, cause_basis="root_cause"):
+     """Save investigation_content(cause_basis) as the section author; return the updated record."""
+     author_id = dict(capa.section_authors).get(Section.INVESTIGATION, capa.owner_id)
+@@ -114,7 +126,7 @@ def save_investigation(machine, identities, capa, cause_basis="root_cause"):
+ def open_capa(machine, identities, *, risk=RiskClass.LOW, event_id="E-1", owner_id="owner"):
+     if event_id in machine.events:
+         event_id = f"E-{len(machine.events) + 1}"
+-    event = machine.receive_event(identities["qam"], event_id, "audit")
++    event = machine.receive_event(identities["qam"], event_id, event_details())
+     params = {"risk_class": risk, "rationale": "documented rationale", "owner_id": owner_id}
+     signatures = make_signatures(machine, event, "triage_open_capa", "qam", identities, **params)
+     opened = machine.fire(event.id, "triage_open_capa", identities["qam"], signatures, **params)
+@@ -178,9 +190,9 @@ def record_for_pair(machine, identities, transition, state):
+     if isinstance(state, EventState):
+         if transition == "triage_duplicate":
+             open_capa(machine, identities, event_id="supporting-event")
+-            event = machine.receive_event(identities["qam"], f"event-{len(machine.events) + 1}", "audit")
++            event = machine.receive_event(identities["qam"], f"event-{len(machine.events) + 1}", event_details())
+         else:
+-            event = machine.receive_event(identities["qam"], f"event-{len(machine.events) + 1}", "audit")
++            event = machine.receive_event(identities["qam"], f"event-{len(machine.events) + 1}", event_details())
+         if state == EventState.CORRECTION_OPEN:
+             setup = params_for("triage_correction_only")
+             signatures = make_signatures(machine, event, "triage_correction_only", "qam", identities, **setup)
+diff --git a/tests/product/test_audit_trail.py b/tests/product/test_audit_trail.py
+index e9bb493..83b454a 100644
+--- a/tests/product/test_audit_trail.py
++++ b/tests/product/test_audit_trail.py
+@@ -6,7 +6,7 @@ import pytest
+ 
+ from capa.audit_trail import verify_chain
+ from capa.model import CapaState, EventState, Section
+-from tests.product.conftest import advance, make_signatures, params_for, record_for_pair
++from tests.product.conftest import advance, event_details, make_signatures, params_for, record_for_pair
+ 
+ 
+ AUDITED_OPERATIONS = (
+@@ -57,7 +57,7 @@ def test_audit_entry_has_call_values(state, transition, machine, identities):
+ 
+ @pytest.mark.req("CA-r", "ISO-4.2.5", "FDA-11")
+ def test_audit_trail_is_chained_and_immutable(machine, identities):
+-    event = machine.receive_event(identities["qam"], "event", "audit")
++    event = machine.receive_event(identities["qam"], "event", event_details())
+     opening = params_for("triage_open_capa")
+     machine.fire(event.id, "triage_open_capa", identities["qam"], make_signatures(machine, event, "triage_open_capa", "qam", identities, **opening), **opening)
+     capa = advance(machine, identities, machine.capas["CAPA-0001"], CapaState.CLOSURE_APPROVAL)
+diff --git a/tests/product/test_signatures.py b/tests/product/test_signatures.py
+index 4144292..37dfe3a 100644
+--- a/tests/product/test_signatures.py
++++ b/tests/product/test_signatures.py
+@@ -7,7 +7,7 @@ import pytest
+ from capa.model import CapaState, Meaning, RiskClass, Role, Section, User
+ from capa.signatures import Signature, SimulatedIdentity, sign, signed_payload_hash
+ from capa.state_machine import StateMachine, TransitionRejected
+-from tests.product.conftest import advance, make_signatures, open_capa, record_for_pair, save_investigation
++from tests.product.conftest import advance, event_details, make_signatures, open_capa, record_for_pair, save_investigation
+ 
+ 
+ SIGNATURE_OPERATIONS = (
+@@ -33,15 +33,15 @@ def test_unknown_or_forged_actor_rejected(machine, identities, users):
+     forged = SimulatedIdentity(replace(users["owner"], id="qam", roles=frozenset({Role.QAM})))
+     for identity in (unknown, forged):
+         with pytest.raises(TransitionRejected, match="unknown_actor"):
+-            machine.receive_event(identity, f"receive-{id(identity)}", "audit")
+-        event = machine.receive_event(identities["qam"], f"open-{id(identity)}", "audit")
++            machine.receive_event(identity, f"receive-{id(identity)}", event_details())
++        event = machine.receive_event(identities["qam"], f"open-{id(identity)}", event_details())
+         params = {"risk_class": RiskClass.LOW, "rationale": "why", "owner_id": "owner"}
+         with pytest.raises(TransitionRejected, match="unknown_actor"):
+             machine.fire(event.id, "triage_open_capa", identity, make_signatures(machine, event, "triage_open_capa", "qam", identities, **params), **params)
+         capa = advance(machine, identities, open_capa(machine, identities, event_id=f"capa-{id(identity)}"), CapaState.CLOSURE_APPROVAL)
+         with pytest.raises(TransitionRejected, match="unknown_actor"):
+             machine.fire(capa.id, "approve_closure", identity, make_signatures(machine, capa, "approve_closure", "qam", identities))
+-    event = machine.receive_event(identities["qam"], "signature", "audit")
++    event = machine.receive_event(identities["qam"], "signature", event_details())
+     params = {"risk_class": RiskClass.LOW, "rationale": "why"}
+     bad = Signature("missing", Role.QAM, Meaning.APPROVED, machine.clock(), "", signed_payload_hash(event, "triage_no_action", params))
+     with pytest.raises(TransitionRejected, match="invalid_signature"):
+@@ -107,7 +107,7 @@ def test_separation_of_duties(machine, identities):
+     dual = User("dual", "Dual Role", frozenset({Role.QAM, Role.HOQ}))
+     dual_identities = {**identities, "dual": SimulatedIdentity(dual)}
+     dual_machine = StateMachine({**machine.users, "dual": dual}, machine.clock)
+-    event = dual_machine.receive_event(dual_identities["dual"], "dual-event", "audit")
++    event = dual_machine.receive_event(dual_identities["dual"], "dual-event", event_details())
+     opening = {"risk_class": RiskClass.HIGH, "rationale": "why", "owner_id": "owner"}
+     local = dual_machine.fire(event.id, "triage_open_capa", dual_identities["dual"], make_signatures(dual_machine, event, "triage_open_capa", "dual", dual_identities, **opening), **opening)
+     initial = dual_machine.capas[local.capa_id]
+@@ -154,7 +154,7 @@ def test_separation_of_duties(machine, identities):
+ 
+ @pytest.mark.req("CA-c", "FDA-11")
+ def test_invalid_signature_rejected(machine, identities):
+-    event = machine.receive_event(identities["qam"], "event", "audit")
++    event = machine.receive_event(identities["qam"], "event", event_details())
+     params = {"risk_class": RiskClass.LOW, "rationale": "why"}
+     digest = signed_payload_hash(event, "triage_no_action", params)
+     cases = [
+diff --git a/tests/product/test_state_machine.py b/tests/product/test_state_machine.py
+index 663083a..62d325d 100644
+--- a/tests/product/test_state_machine.py
++++ b/tests/product/test_state_machine.py
+@@ -7,7 +7,7 @@ import pytest
+ from capa.model import AgentActor, CapaState, EventState, Meaning, RiskClass, Role, Section
+ from capa.signatures import sign, signed_payload_hash
+ from capa.state_machine import TRANSITIONS, StateMachine, TransitionRejected
+-from tests.product.conftest import advance, make_signatures, open_capa, params_for, record_for_pair, save_investigation
++from tests.product.conftest import advance, event_details, make_signatures, open_capa, params_for, record_for_pair, save_investigation
+ 
+ 
+ EVENT_STATE_NAMES = (
+@@ -124,7 +124,7 @@ def _state(name):
+ def _record_in_state(machine, identities, state_name):
+     state = _state(state_name)
+     if isinstance(state, EventState):
+-        event = machine.receive_event(identities["qam"], "event", "audit")
++        event = machine.receive_event(identities["qam"], "event", event_details())
+         if state == EventState.TRIAGE_REVIEW:
+             return event
+         if state == EventState.CORRECTION_OPEN:
+@@ -222,7 +222,7 @@ def test_forbidden_transition_rejected(state_name, transition, machine, identiti
+ def test_agent_actor_rejected(state_name, transition, machine, identities):
+     if state_name is None:
+         with pytest.raises(TransitionRejected, match="agent_not_allowed"):
+-            machine.receive_event(AgentActor("agent", "model", "v1"), "event", "audit")
++            machine.receive_event(AgentActor("agent", "model", "v1"), "event", event_details())
+         return
+     record, params = record_for_pair(machine, identities, transition, _state(state_name))
+     signatures = make_signatures(machine, record, transition, "qam", identities, **params)
+@@ -238,7 +238,7 @@ def test_agent_actor_rejected(state_name, transition, machine, identities):
+ def test_wrong_role_rejected(state_name, transition, machine, identities):
+     if state_name is None:
+         with pytest.raises(TransitionRejected, match="wrong_role"):
+-            machine.receive_event(identities["admin"], "event", "audit")
++            machine.receive_event(identities["admin"], "event", event_details())
+         return
+     record, params = record_for_pair(machine, identities, transition, _state(state_name))
+     wrong_actor = "qam2" if transition in {
+@@ -254,16 +254,16 @@ def test_wrong_role_rejected(state_name, transition, machine, identities):
+ @pytest.mark.req("CA-a", "CA-c")
+ def test_triage_rules(machine, identities):
+     for transition in ("triage_no_action", "triage_correction_only"):
+-        event = machine.receive_event(identities["qam"], transition, "audit")
++        event = machine.receive_event(identities["qam"], transition, event_details())
+         params = {"risk_class": RiskClass.HIGH, "rationale": "why"}
+         with pytest.raises(TransitionRejected, match="risk_high_requires_capa"):
+             machine.fire(event.id, transition, identities["qam"], make_signatures(machine, event, transition, "qam", identities, **params), **params)
+     seed = open_capa(machine, identities, event_id="seed")
+-    event = machine.receive_event(identities["qam"], "duplicate", "audit")
++    event = machine.receive_event(identities["qam"], "duplicate", event_details())
+     duplicate = {"risk_class": RiskClass.HIGH, "rationale": "why", "duplicate_of": seed.id}
+     assert machine.fire(event.id, "triage_duplicate", identities["qam"], make_signatures(machine, event, "triage_duplicate", "qam", identities, **duplicate), **duplicate).state == EventState.LINKED_TO_CAPA
+     fresh = StateMachine(machine.users, machine.clock)
+-    event = fresh.receive_event(identities["qam"], "open", "audit")
++    event = fresh.receive_event(identities["qam"], "open", event_details())
+     opening = {"risk_class": RiskClass.HIGH, "rationale": "why", "owner_id": "owner"}
+     opened = fresh.fire(event.id, "triage_open_capa", identities["qam"], make_signatures(fresh, event, "triage_open_capa", "qam", identities, **opening), **opening)
+     capa = fresh.capas[opened.capa_id]
+@@ -275,7 +275,7 @@ def test_triage_rules(machine, identities):
+             {"risk_class": RiskClass.LOW, "rationale": ""}, {"risk_class": RiskClass.LOW},
+             {"rationale": "why"}, {"risk_class": "low", "rationale": "why"},
+         ):
+-            event = machine.receive_event(identities["qam"], f"{transition}-{len(machine.events)}", "audit")
++            event = machine.receive_event(identities["qam"], f"{transition}-{len(machine.events)}", event_details())
+             values = dict(bad_params)
+             if transition == "triage_duplicate":
+                 values["duplicate_of"] = seed.id
+@@ -284,7 +284,7 @@ def test_triage_rules(machine, identities):
+             with pytest.raises(TransitionRejected, match="invalid_params"):
+                 machine.fire(event.id, transition, identities["qam"], (), **values)
+     for transition, params in (("triage_duplicate", {"risk_class": RiskClass.LOW, "rationale": "why", "duplicate_of": "missing"}), ("triage_open_capa", {"risk_class": RiskClass.LOW, "rationale": "why", "owner_id": "missing"})):
+-        event = machine.receive_event(identities["qam"], f"bad-{transition}", "audit")
++        event = machine.receive_event(identities["qam"], f"bad-{transition}", event_details())
+         with pytest.raises(TransitionRejected, match="invalid_params"):
+             machine.fire(event.id, transition, identities["qam"], (), **params)
+ 
+@@ -478,7 +478,7 @@ def test_assign_section_author(machine, identities):
+ 
+ @pytest.mark.req("CA-r")
+ def test_rejected_attempt_changes_nothing(machine, identities, users, clock):
+-    event = machine.receive_event(identities["qam"], "event", "audit")
++    event = machine.receive_event(identities["qam"], "event", event_details())
+     cases = (
+         (lambda: machine.fire("missing", "triage_no_action", identities["qam"]), "unknown_record"),
+         (lambda: machine.fire(event.id, "triage_no_action", AgentActor("agent", "m", "v")), "agent_not_allowed"),
+@@ -503,7 +503,7 @@ def test_rejected_attempt_changes_nothing(machine, identities, users, clock):
+         machine.fire(capa.id, "approve_problem_risk", identities["hoq"], duplicate)
+     assert (machine.capas[capa.id], machine.trail.entries) == before
+     blocked = StateMachine(users, clock, {"nc_disposition_linked": lambda record, params: "blocked"})
+-    blocked_event = blocked.receive_event(identities["qam"], "blocked", "audit")
++    blocked_event = blocked.receive_event(identities["qam"], "blocked", event_details())
+     values = {"risk_class": RiskClass.LOW, "rationale": "why"}
+     before = (blocked.events[blocked_event.id], blocked.trail.entries)
+     with pytest.raises(TransitionRejected, match="guard_failed"):
+diff --git a/tests/product/test_state_machine_properties.py b/tests/product/test_state_machine_properties.py
+index 1202430..efbe511 100644
+--- a/tests/product/test_state_machine_properties.py
++++ b/tests/product/test_state_machine_properties.py
+@@ -15,6 +15,7 @@ from capa.model import AgentActor, CapaRecord, CapaState, EventState, Meaning, R
+ from capa.signatures import Signature, SimulatedIdentity, sign, signed_payload_hash
+ from capa.state_machine import StateMachine, TransitionRejected
+ from tests.product.test_state_machine import ALLOWED_PAIRS, EXPECTED_TRANSITIONS
++from tests.product.conftest import event_details
+ 
+ 
+ SETTINGS = settings(derandomize=True, database=None, deadline=None, max_examples=500, stateful_step_count=30)
+@@ -31,7 +32,7 @@ REQUIRED_LABELS = (
+     | {f"fault F{number}" for number in range(1, 18)}
+     | {f"scenario S{number}" for number in range(1, 8)}
+ )
+-SOURCES = ("audit", "complaint", "ncr")
++SOURCES = ("audit_finding", "complaint", "ncr")
+ SECTION_BY_STATE = {section.state: section for section in Section}
+ EVENT_TRANSITIONS = {row[0] for row in EXPECTED_TRANSITIONS if row[1] == "event"}
+ SECTION_APPROVALS = {"approve_problem_risk", "approve_containment", "approve_investigation", "approve_action_plan", "approve_implementation", "approve_effectiveness_pass", "approve_effectiveness_fail"}
+@@ -138,7 +139,7 @@ def execute_step(context: "StateMachineProperties", step: dict[str, object]) ->
+             entered_revision = max((revision for revision in record.revisions if revision.section is entered_section), key=lambda revision: revision.number)
+     try:
+         if step["op"] == "receive":
+-            result = context.machine.receive_event(actor, step["event_id"], step["source"])
++            result = context.machine.receive_event(actor, step["event_id"], event_details(step["source"]))
+         else:
+             record_id = step["record"]
+             record = context.machine.events.get(record_id) or context.machine.capas.get(record_id)
+@@ -732,7 +733,7 @@ HOQ_APPROVED = ("hoq", Role.HOQ, Meaning.APPROVED, "")
+ HOQ2_APPROVED = ("hoq2", Role.HOQ, Meaning.APPROVED, "")
+ QAM_REJECTED_GAP = ("qam", Role.QAM, Meaning.REJECTED, "gap")
+ 
+-RECEIVE_E1 = {"op": "receive", "actor": "qam", "event_id": "E1", "source": "audit", "fault": None}
++RECEIVE_E1 = {"op": "receive", "actor": "qam", "event_id": "E1", "source": "audit_finding", "fault": None}
+ RECEIVE_E2 = {"op": "receive", "actor": "qam", "event_id": "E2", "source": "complaint", "fault": None}
+ OPEN_E1_C1 = {"op": "fire", "record": "E1", "transition": "triage_open_capa", "actor": "qam",
+               "params": {"risk_class": RiskClass.LOW, "rationale": "because", "owner_id": "owner"},
+@@ -792,7 +793,7 @@ WALK_EVENT_TRIAGE = (
+     {"op": "fire", "record": "E3", "transition": "triage_open_capa", "actor": "qam",
+      "params": {"risk_class": RiskClass.MEDIUM, "rationale": "because", "owner_id": "owner"},
+      "signatures": (QAM_APPROVED,), "armed_guard": None, "fault": None, "new_capa": "C1"},
+-    {"op": "receive", "actor": "qam", "event_id": "E4", "source": "audit", "fault": None},
++    {"op": "receive", "actor": "qam", "event_id": "E4", "source": "audit_finding", "fault": None},
+     {"op": "fire", "record": "E4", "transition": "triage_duplicate", "actor": "qam",
+      "params": {"risk_class": RiskClass.MEDIUM, "rationale": "evidence", "duplicate_of": "C1"},
+      "signatures": (QAM_APPROVED,), "armed_guard": None, "fault": None, "new_capa": None},
+@@ -921,12 +922,12 @@ WALK_FAULTS = TO_PROBLEM_RISK + (
+     {"op": "fire", "record": "missing-1", "transition": "assign_section_author", "actor": "qam",
+      "params": {"section": Section.EFFECTIVENESS, "author_id": "owner"},
+      "signatures": (), "armed_guard": None, "fault": "F1", "new_capa": None},
+-    {"op": "receive", "actor": "AGENT", "event_id": "E9", "source": "audit", "fault": "F2"},
+-    {"op": "receive", "actor": "GHOST", "event_id": "E9", "source": "audit", "fault": "F3"},
+-    {"op": "receive", "actor": ("FORGED", "qam", Role.HOQ), "event_id": "E9", "source": "audit", "fault": "F4"},
++    {"op": "receive", "actor": "AGENT", "event_id": "E9", "source": "audit_finding", "fault": "F2"},
++    {"op": "receive", "actor": "GHOST", "event_id": "E9", "source": "audit_finding", "fault": "F3"},
++    {"op": "receive", "actor": ("FORGED", "qam", Role.HOQ), "event_id": "E9", "source": "audit_finding", "fault": "F4"},
+     {"op": "fire", "record": "C1", "transition": "approve_containment", "actor": "qam", "params": {"containment_needed": True},
+      "signatures": (AUTHOR_OWNER, QAM_APPROVED), "armed_guard": None, "fault": "F5", "new_capa": None},
+-    {"op": "receive", "actor": "viewer", "event_id": "E9", "source": "audit", "fault": "F6"},
++    {"op": "receive", "actor": "viewer", "event_id": "E9", "source": "audit_finding", "fault": "F6"},
+     {"op": "receive", "actor": "qam", "event_id": "E1", "source": "complaint", "fault": "F7"},
+     {"op": "fire", "record": "C1", "transition": "approve_problem_risk", "actor": "qam", "params": {},
+      "signatures": (AUTHOR_OWNER,), "armed_guard": None, "fault": "F9", "new_capa": None},
+diff --git a/tests/product/test_store_review_extra.py b/tests/product/test_store_review_extra.py
+index f5bc638..1114e89 100644
+--- a/tests/product/test_store_review_extra.py
++++ b/tests/product/test_store_review_extra.py
+@@ -11,6 +11,7 @@ import pytest
+ from capa.signatures import canonical_json
+ from capa.state_machine import StateMachine
+ from capa.store import CapaStore, StoreError
++from tests.product.conftest import event_details
+ from tests.product.test_store_roundtrip import (
+     build_history,
+     stored_meta,
+@@ -65,7 +66,7 @@ def test_save_refuses_case_sensitive_sqlite_prefix_lookalike_without_writing(
+     with sqlite3.connect(path) as connection:
+         connection.execute("CREATE TABLE sqlitez (value TEXT)")
+     rows, meta = stored_rows(path), stored_meta(path)
+-    machine.receive_event(identities["qam"], "E-review", "audit")
++    machine.receive_event(identities["qam"], "E-review", event_details())
+ 
+     with pytest.raises(StoreError) as error:
+         CapaStore(path).save(machine)
+@@ -90,7 +91,7 @@ def test_save_refuses_a_recursion_error_while_checking_row_json_without_writing(
+     path, machine = saved
+     _deep_entry(path)
+     rows, meta = stored_rows(path), stored_meta(path)
+-    machine.receive_event(identities["qam"], "E-review", "audit")
++    machine.receive_event(identities["qam"], "E-review", event_details())
+ 
+     with pytest.raises(StoreError) as error:
+         CapaStore(path).save(machine)

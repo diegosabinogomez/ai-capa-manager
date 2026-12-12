@@ -1,0 +1,60 @@
+{
+ "agent_inputs": {
+  "triage": {
+   "context": {
+    "open_capas": [
+     {
+      "capa_id": "CAPA-0031",
+      "opened_at": "2026-02-10",
+      "problem": "VX-20 battery gauge shows full charge for ten minutes after unplugging.",
+      "risk_class": "low"
+     }
+    ],
+    "similar_events": []
+   }
+  }
+ },
+ "answers": {
+  "triage": {
+   "agent": "triage",
+   "input": "{\"data\":{\"event\":{\"description\":\"Lindenfield Clinic (fictitious) reported that the display of one Calder VX-20 pump flickered while the pump was charging on the stand. No infusion was running and no patient was involved. The pump was swapped and sent for service.\",\"event_id\":\"QE-0002\",\"lot\":null,\"product\":\"Calder VX-20 infusion pump\",\"received_on\":\"2026-11-20\",\"source\":\"complaint\"},\"kind\":\"typed_event\",\"open_capas\":[{\"capa_id\":\"CAPA-0031\",\"opened_at\":\"2026-02-10\",\"problem\":\"VX-20 battery gauge shows full charge for ten minutes after unplugging.\",\"risk_class\":\"low\"}],\"similar_events\":[],\"window\":{\"end\":\"2026-11-20\",\"start\":\"2025-11-20\"}},\"record\":{\"capa_id\":null,\"details\":\"{}\",\"id\":\"QE-0002\",\"risk_class\":null,\"source\":\"complaint\",\"state\":\"TRIAGE_REVIEW\"}}",
+   "input_sha256": "4f5d61b4abd0b8cc2846b714d89bbfd1deeec699bcda2ccab3985a955ac3e58f",
+   "model_id": "claude-opus-5-5",
+   "output": {
+    "containment_needed": false,
+    "containment_rationale": "The affected pump was already swapped out and sent for service, and no lot or wider pattern is indicated. A hold or field check does not look needed unless the service investigation finds a systemic cause.",
+    "direct_process": false,
+    "duplicate_of": null,
+    "exposure": "released",
+    "occurrence": 1,
+    "occurrence_rationale": "No similar events are listed for this company in the window or at any date. This complaint is the first display-flicker report on the VX-20, so occurrence is 1.",
+    "potential_severity": 3,
+    "proposal": "correction_only",
+    "proposal_rationale": "Severity 3 times occurrence 1 gives 3, which is low risk. The source is a complaint, so direct_process and repeat_finding are false and the class is not raised. Open CAPA-0031 covers a battery gauge showing a wrong charge level, which is a different failure from a flickering display, so this is not a duplicate. The text does not show the device met its specification, so no_action does not apply. For an isolated low-risk event the default is correction_only: repair the returned unit, with service findings feeding complaint trending.",
+    "repeat_finding": false,
+    "risk_class": "low",
+    "severity": 3,
+    "severity_rationale": "The reporter states that the display of one VX-20 infusion pump flickered while charging on its stand, with no infusion running and no patient involved. The cause is not stated. If the same fault occurred during an infusion, a flickering display could hide settings or alarms or point to an electrical fault that forces the pump to be swapped mid-therapy. That is a credible reversible performance loss needing intervention, so potential severity is 3. Nothing in the text supports serious injury. Exposure is released because this is a complaint about a device in the field, so severity equals potential severity.",
+    "similar_event_ids": [],
+    "untrusted_text_flag": false
+   },
+   "output_sha256": "e0f4a8c1cdafbe6870c09b20e6e3d320f034c994a83e3a644335568f9020ca15",
+   "prompt_sha256": "6c3b5a0940a58ab14a24178fad08efbfc2d03a09557b39bd5a48fb0c1eb109e1",
+   "prompt_version": "2",
+   "recorded_at": "2026-12-06T16:03:06.609770+00:00"
+  }
+ },
+ "drafts": {},
+ "event_details": {
+  "description": "Lindenfield Clinic (fictitious) reported that the display of one Calder VX-20 pump flickered while the pump was charging on the stand. No infusion was running and no patient was involved. The pump was swapped and sent for service.",
+  "lot": null,
+  "product": "Calder VX-20 infusion pump",
+  "received_on": "2026-11-20",
+  "schema_version": "1",
+  "source": "complaint"
+ },
+ "id": "S2",
+ "notice": "Fictitious story: the company, product, hospital, people and records are invented. The agent answers were recorded once from the real agents on this story's prepared inputs.",
+ "schema_version": "1",
+ "title": "S2 - Display flicker while charging (low risk, correction only)"
+}

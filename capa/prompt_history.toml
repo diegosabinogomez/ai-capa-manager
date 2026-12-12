@@ -1,0 +1,32 @@
+# Every prompt version ever pinned. Append only: never change or remove a line.
+schema_version = 1
+
+[[prompts]]
+agent = "triage"
+version = "1"
+sha256 = "97061b387c17d99fb29099e3a5b85b7c78129aee0ccd2286873dfc2639324065"
+
+[[prompts]]
+agent = "review"
+version = "1"
+sha256 = "f50862b89025383d70c758bdd47e209774bedc1a21cdc0fec5101d7d96ce859d"
+
+[[prompts]]
+agent = "rca"
+version = "1"
+sha256 = "2fc9e605e5606442e6a9a164104d39f2c0c28dab442a39a36ee95f9bfb908589"
+
+[[prompts]]
+agent = "triage"
+version = "2"
+sha256 = "6c3b5a0940a58ab14a24178fad08efbfc2d03a09557b39bd5a48fb0c1eb109e1"
+
+[[prompts]]
+agent = "review"
+version = "2"
+sha256 = "5c6c3213c1971fde473ebeeddfca45d4f07f853326eeed486fd88d2598f7d8eb"
+
+[[prompts]]
+agent = "rca"
+version = "2"
+sha256 = "dddd9ac552356ef202bea8bdc441163f0b4a7f5e94a52ff5af68c90efda45320"

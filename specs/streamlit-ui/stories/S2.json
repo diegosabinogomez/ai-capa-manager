@@ -1,0 +1,104 @@
+{
+ "agent_inputs": {
+  "triage": {
+   "context": {
+    "open_capas": [
+     {
+      "capa_id": "CAPA-0031",
+      "opened_at": "2026-02-10",
+      "problem": "VX-20 battery gauge shows full charge for ten minutes after unplugging.",
+      "risk_class": "low"
+     }
+    ],
+    "similar_events": []
+   },
+   "snapshot_record": {
+    "event": {
+     "adverse_event_flag": false,
+     "date_of_event": "2026-11-17",
+     "devices": [
+      {
+       "brand_name": "CALDER VX-20",
+       "catalog_number": "VX20-LVP",
+       "device_class": "2",
+       "device_name": "Pump, Infusion",
+       "device_operator": "HEALTH PROFESSIONAL",
+       "generic_name": "PUMP, INFUSION",
+       "lot_number": null,
+       "manufacturer_name": "CALDER INFUSION SYSTEMS (FICTITIOUS)",
+       "model_number": "VX-20",
+       "product_code": "FRN",
+       "udi_di": null
+      }
+     ],
+     "event_id": "MAUDE-90000102",
+     "event_type": "malfunction",
+     "mapping_version": "1",
+     "mdr_report_key": "90000102",
+     "narratives": [
+      {
+       "text": "IT WAS REPORTED THAT THE DISPLAY OF THE PUMP FLICKERED WHILE THE PUMP WAS CHARGING ON THE STAND. NO INFUSION WAS RUNNING. THERE WAS NO PATIENT INVOLVEMENT. THE PUMP WAS SWAPPED AND SENT FOR SERVICE.",
+       "text_type": "event_description"
+      }
+     ],
+     "patient_outcomes": [],
+     "patient_problems": [
+      "No Patient Involvement"
+     ],
+     "product_problem_flag": true,
+     "product_problems": [
+      "Display or Visual Feedback Problem"
+     ],
+     "received_at": "2026-11-20",
+     "redaction_markers": [],
+     "remedial_actions": [],
+     "report_number": "9990001-2026-00102",
+     "report_source": "manufacturer",
+     "source": "maude_report"
+    },
+    "response_sha256": "a188300c3f646bbb05f0ddd7308b2cf84c1d57eba760fa9187309fe5742fd3a1",
+    "snapshot_id": "fictitious-demo",
+    "source_url": "https://example.invalid/fictitious-demo-story"
+   }
+  }
+ },
+ "answers": {
+  "triage": {
+   "agent": "triage",
+   "input": "{\"data\":{\"description\":[\"IT WAS REPORTED THAT THE DISPLAY OF THE PUMP FLICKERED WHILE THE PUMP WAS CHARGING ON THE STAND. NO INFUSION WAS RUNNING. THERE WAS NO PATIENT INVOLVEMENT. THE PUMP WAS SWAPPED AND SENT FOR SERVICE.\"],\"event\":{\"adverse_event_flag\":false,\"date_of_event\":\"2026-11-17\",\"devices\":[{\"brand_name\":\"CALDER VX-20\",\"catalog_number\":\"VX20-LVP\",\"device_class\":\"2\",\"device_name\":\"Pump, Infusion\",\"device_operator\":\"HEALTH PROFESSIONAL\",\"generic_name\":\"PUMP, INFUSION\",\"lot_number\":null,\"manufacturer_name\":\"CALDER INFUSION SYSTEMS (FICTITIOUS)\",\"model_number\":\"VX-20\",\"product_code\":\"FRN\",\"udi_di\":null}],\"event_id\":\"MAUDE-90000102\",\"event_type\":\"malfunction\",\"mapping_version\":\"1\",\"mdr_report_key\":\"90000102\",\"narratives\":[{\"text\":\"IT WAS REPORTED THAT THE DISPLAY OF THE PUMP FLICKERED WHILE THE PUMP WAS CHARGING ON THE STAND. NO INFUSION WAS RUNNING. THERE WAS NO PATIENT INVOLVEMENT. THE PUMP WAS SWAPPED AND SENT FOR SERVICE.\",\"text_type\":\"event_description\"}],\"patient_outcomes\":[],\"patient_problems\":[\"No Patient Involvement\"],\"product_problem_flag\":true,\"product_problems\":[\"Display or Visual Feedback Problem\"],\"received_at\":\"2026-11-20\",\"redaction_markers\":[],\"remedial_actions\":[],\"report_number\":\"9990001-2026-00102\",\"report_source\":\"manufacturer\",\"source\":\"maude_report\"},\"open_capas\":[{\"capa_id\":\"CAPA-0031\",\"opened_at\":\"2026-02-10\",\"problem\":\"VX-20 battery gauge shows full charge for ten minutes after unplugging.\",\"risk_class\":\"low\"}],\"similar_events\":[],\"snapshot\":{\"response_sha256\":\"a188300c3f646bbb05f0ddd7308b2cf84c1d57eba760fa9187309fe5742fd3a1\",\"snapshot_id\":\"fictitious-demo\",\"source_url\":\"https://example.invalid/fictitious-demo-story\"}},\"record\":{\"capa_id\":null,\"details\":\"{}\",\"id\":\"MAUDE-90000102\",\"risk_class\":null,\"source\":\"maude_report\",\"state\":\"TRIAGE_REVIEW\"}}",
+   "input_sha256": "0094a7d95826c609a001b4c11d8633a44511c995826e7a153426580a876e9d9d",
+   "model_id": "claude-opus-5-5",
+   "output": {
+    "containment_needed": false,
+    "containment_rationale": "The affected pump was already removed from use and sent for service, and no patient was involved. With a single unconfirmed display report and no similar events, no hold, quarantine or field check of other units appears needed at this time.",
+    "duplicate_of": null,
+    "occurrence": 1,
+    "occurrence_rationale": "The similar_events list is empty. There are no earlier company events with a display flicker on a VX-20 or a comparable infusion pump in the 12 months up to 2026-11-20. This event is counted as the first occurrence, so O = 1.",
+    "proposal": "correction_only",
+    "proposal_rationale": "S 2 × O 1 = 2, which gives the low risk class, and correction_only is the default for low. This looks like an isolated event with no similar history pointing to a recurring cause. It is not a duplicate of CAPA-0031. That CAPA covers the VX-20 battery gauge showing full charge after unplugging, which is a different failure from a display flicker during charging, so its cause does not clearly cover this event. The flicker was reported but not shown to be within specification, so no_action is not supported. The correction is to service and repair the returned pump and confirm its display function.",
+    "risk_class": "low",
+    "severity": 2,
+    "severity_rationale": "The reporter states the pump display flickered while the pump was charging on its stand. No infusion was running and there was no patient involvement. The pump was swapped and sent for service. The effect was a minor, temporary display problem with no medical intervention. The report gives no basis to assume a flicker during an active infusion or any misreading of settings, so a higher score is not supported. Severity is set at 2 rather than 1 because a display fault is a performance degradation on an infusion pump.",
+    "similar_event_ids": [],
+    "untrusted_text_flag": false
+   },
+   "output_sha256": "beb310967690e6aa195ce2cbf660bc47c7dcd16d463a3d6492f878146e756813",
+   "prompt_sha256": "97061b387c17d99fb29099e3a5b85b7c78129aee0ccd2286873dfc2639324065",
+   "prompt_version": "1",
+   "recorded_at": "2026-12-04T23:52:10.139714+00:00"
+  }
+ },
+ "drafts": {},
+ "event_details": {
+  "description": "Lindenfield Clinic (fictitious) reported that the display of one Calder VX-20 pump flickered while the pump was charging on the stand. No infusion was running and no patient was involved. The pump was swapped and sent for service.",
+  "lot": null,
+  "product": "Calder VX-20 infusion pump",
+  "received_on": "2026-11-20",
+  "schema_version": "1",
+  "source": "complaint"
+ },
+ "id": "S2",
+ "notice": "Fictitious story: the company, product, hospital, people and records are invented. The agent answers were recorded once from the real agents on this story's prepared inputs.",
+ "schema_version": "1",
+ "title": "S2 - Display flicker while charging (low risk, correction only)"
+}

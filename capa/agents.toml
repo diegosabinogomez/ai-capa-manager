@@ -1,0 +1,20 @@
+# Schema: capa/agent_config.py
+schema_version = 1
+
+[agents.triage]
+model_id = "claude-opus-5-5"
+prompt_version = "2"
+prompt_sha256 = "6c3b5a0940a58ab14a24178fad08efbfc2d03a09557b39bd5a48fb0c1eb109e1"
+max_tokens = 16000
+
+[agents.review]
+model_id = "claude-opus-5-5"
+prompt_version = "2"
+prompt_sha256 = "5c6c3213c1971fde473ebeeddfca45d4f07f853326eeed486fd88d2598f7d8eb"
+max_tokens = 16000
+
+[agents.rca]
+model_id = "claude-opus-5-5"
+prompt_version = "2"
+prompt_sha256 = "dddd9ac552356ef202bea8bdc441163f0b4a7f5e94a52ff5af68c90efda45320"
+max_tokens = 16000

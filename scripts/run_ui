@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Plain `streamlit run` cannot import the repository's capa package.
+exec .venv/bin/python -m streamlit run ui/app.py --server.address 127.0.0.1 --browser.gatherUsageStats false "$@"
