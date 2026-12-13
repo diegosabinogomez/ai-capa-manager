@@ -31,6 +31,9 @@ records the pinned model id and prompt version.
 | [docs/capa-section-workflow.svg](docs/capa-section-workflow.svg) | Workflow of one CAPA section |
 | [DECISIONS.md](DECISIONS.md) | Key decisions, with dates and reasons |
 | [specs/](specs/) | One specification per feature, with its acceptance criteria and key tests |
+| [docs/2026-12-13-ai-capa-development-harness.pdf](docs/2026-12-13-ai-capa-development-harness.pdf) | The rules, roles and checks of the development process (PDF, download to read) |
+| [docs/2026-12-13-ai-capa-test-and-quality-controls.pdf](docs/2026-12-13-ai-capa-test-and-quality-controls.pdf) | How the project is tested, and the results of the agent evaluations (PDF, download to read) |
+| [docs/USER_MANUAL.md](docs/USER_MANUAL.md) | The user manual for the demo screens (draft) |
 
 ## Requirements
 
@@ -50,6 +53,9 @@ scripts/run_ui       # starts the Streamlit demonstration UI at 127.0.0.1
 
 The UI stores its data in `data/ui-demo.sqlite3`. Set `CAPA_UI_DB` to use another file.
 
+The [user manual](docs/USER_MANUAL.md) walks through the demo screens, with screenshots. It is a
+draft.
+
 ### Live agent calls
 
 The tests use a fake agent and make no API calls. Live agent calls need an Anthropic API key
@@ -63,6 +69,8 @@ testable acceptance criteria. An AI executor implements the spec on its own bran
 review checks the result against the criteria, and a person makes the final decision.
 [CLAUDE.md](CLAUDE.md), [AGENTS.md](AGENTS.md) and [HARNESS.md](HARNESS.md) describe the
 rules that the AI assistants follow. [DECISIONS.md](DECISIONS.md) records the decisions.
+The full process is in [docs/DEVELOPMENT_PROCESS.md](docs/DEVELOPMENT_PROCESS.md), and the
+evaluation results are in [docs/EVALUATIONS.md](docs/EVALUATIONS.md).
 Some documents mention internal process records (backlog, review and evaluation logs) that are
 not published in this repository.
 
