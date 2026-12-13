@@ -31,7 +31,8 @@ records the pinned model id and prompt version.
 | [docs/capa-section-workflow.svg](docs/capa-section-workflow.svg) | Workflow of one CAPA section |
 | [DECISIONS.md](DECISIONS.md) | Key decisions, with dates and reasons |
 | [specs/](specs/) | One specification per feature, with its acceptance criteria and key tests |
-| [docs/2026-12-13-ai-capa-development-harness.pdf](docs/2026-12-13-ai-capa-development-harness.pdf) | The rules, roles and checks of the development process (PDF, download to read) |
+| [docs/DEVELOPMENT_PROCESS.md](docs/DEVELOPMENT_PROCESS.md) | The written rules of the development process: roles, specs, tests, checks, evaluations and approvals |
+| [docs/2026-12-13-ai-capa-development-harness.pdf](docs/2026-12-13-ai-capa-development-harness.pdf) | A visual summary of the same process: roles, guardrails, risk classes, evaluations and the record of each change (PDF, download to read) |
 | [docs/2026-12-13-ai-capa-test-and-quality-controls.pdf](docs/2026-12-13-ai-capa-test-and-quality-controls.pdf) | How the project is tested, and the results of the agent evaluations (PDF, download to read) |
 | [docs/USER_MANUAL.md](docs/USER_MANUAL.md) | The user manual for the demo screens (draft) |
 
