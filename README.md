@@ -6,6 +6,9 @@ management, built with AI agents on the Claude API.
 > **Not validated for production use.** This is a personal project. It shows how an
 > AI-assisted quality process can be designed, tested and traced. It is not a product for
 > regulated use.
+>
+> Questions and feedback are welcome as [issues](https://github.com/diegosabinogomez/ai-capa-manager/issues).
+> To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## What it does
 
